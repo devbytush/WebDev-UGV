@@ -10,7 +10,7 @@ export default function Blogs() {
         intro="Build logs, competition diaries, research notes and the people behind every iteration." />
       <div className="blog-intro">
         <div>
-          <div className="mono" style={{ color: "#47776d" }}>UGV-DTU JOURNAL · 2026</div>
+          <div className="mono" style={{ color: "var(--acc)" }}>UGV-DTU JOURNAL · 2026</div>
           <h2>Not just the finish line.</h2>
           <p>A visual journal of experiments, prototypes, lessons learned and the moments that move the team forward.</p>
         </div>

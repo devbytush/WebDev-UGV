@@ -7,7 +7,7 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 
 const activeModelCleanups=new Set();
 const MAX_OUTLINE_INDICES=60000;
-const cadBaseColor=compact=>compact&&document.documentElement.getAttribute('data-theme')==='light'?0x0f8060:0x72aa92;
+const cadBaseColor=compact=>compact&&document.documentElement.getAttribute('data-theme')==='light'?0x59636f:0xc6cbd2;
 
 export function disposeBotModel(){
   activeModelCleanups.forEach(cleanup=>cleanup());
@@ -37,12 +37,12 @@ function showBotModel(container,botName,{compact=false}={}){
   fill.position.set(-4,2,-3);
   scene.add(fill);
   if(!compact){
-    grid=new THREE.GridHelper(14,28,0x34d399,0x263442);
+    grid=new THREE.GridHelper(14,28,0xc6cbd2,0x263442);
     grid.position.y=-1.2;
     scene.add(grid);
   }
   const outlines=[];
-  const outlineMaterial=new THREE.LineBasicMaterial({color:0x6ee7b7,transparent:true,opacity:.8,depthWrite:false});
+  const outlineMaterial=new THREE.LineBasicMaterial({color:0xedf0f4,transparent:true,opacity:.8,depthWrite:false});
 
   cleanup=()=>{
     if(disposed)return;
@@ -73,7 +73,7 @@ function showBotModel(container,botName,{compact=false}={}){
   activeModelCleanups.add(cleanup);
   themeObserver=new MutationObserver(()=>{
     modelMaterials.forEach(material=>material.color?.setHex(cadBaseColor(compact)));
-    outlineMaterial.color.setHex(compact&&document.documentElement.getAttribute('data-theme')==='light'?0x0f8060:0x6ee7b7);
+    outlineMaterial.color.setHex(compact&&document.documentElement.getAttribute('data-theme')==='light'?0x59636f:0xedf0f4);
   });
   themeObserver.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 
