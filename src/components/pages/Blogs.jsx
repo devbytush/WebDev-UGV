@@ -34,7 +34,7 @@ export default function Blogs() {
 
   return (
     <section id="blogs" className="site-page">
-<div className="page-head"><div className="mono">11 — From the workshop</div><h1>Stories behind<br />the machines.</h1><p>Build logs, competition diaries, research notes and the people behind every iteration.</p></div> <div className="blog-intro"><div><div className="mono" style={{"color":"var(--acc)"}}>UGV-DTU JOURNAL · 2026</div><h2>Not just the finish line.</h2><p>A visual journal of experiments, prototypes, lessons learned and the moments that move the team forward.</p></div><div className="blog-visual"><span>FIELD<br />NOTES ↗</span></div></div>
+<div className="page-head"><div className="mono">08 — From the workshop</div><h1>Stories behind<br />the machines.</h1><p>Build logs, competition diaries, research notes and the people behind every iteration.</p></div> <div className="blog-intro"><div><div className="mono" style={{"color":"var(--acc)"}}>UGV-DTU JOURNAL · 2026</div><h2>Not just the finish line.</h2><p>A visual journal of experiments, prototypes, lessons learned and the moments that move the team forward.</p></div><div className="blog-visual"><span>FIELD<br />NOTES ↗</span></div></div>
       <div className="bl-tools">
         <label className="bl-search">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>

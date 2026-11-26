@@ -1,7 +1,7 @@
 export default function Isdc() {
   return (
     <section id="isdc" className="site-page solo">
-<a className="solo-back mono" href="#/">← Home</a><div className="page-head"><div className="mono">05 — ISDC</div><h1>ISDC.<br />Racing the clock.</h1><p>The team’s entry to ISDC 2026 under the SPROS category.</p></div>
+<a className="solo-back mono" href="#/">← Home</a><div className="page-head"><div className="mono">ISDC</div><h1>ISDC.<br />Racing the clock.</h1><p>The team’s entry to ISDC 2026 under the SPROS category.</p></div>
  <section className="isdc-intro" aria-labelledby="isdc-valkyrie-title">
   <img src="/isdc-valkyrie.png" alt="Valkyrie quadcopter, UGV-DTU’s aerial platform for the International Space Drone Challenge" />
   <div className="isdc-intro-copy">

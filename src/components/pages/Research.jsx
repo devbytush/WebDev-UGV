@@ -3,7 +3,7 @@ import { RS } from '../../data/research';
 export default function Research() {
   return (
     <section id="papers" className="site-page">
-<div className="page-head"><div className="mono">08 — Research</div><h1>Ideas worth<br />testing.</h1><p>Notes from the team’s work on SLAM, sensor fusion, perception and planning. Open any card to read the full article.</p></div>
+<div className="page-head"><div className="mono">05 — Research</div><h1>Ideas worth<br />testing.</h1><p>Notes from the team’s work on SLAM, sensor fusion, perception and planning. Open any card to read the full article.</p></div>
       <div className="rs-list">
         {RS.map((r, i) => (
           <article className="rs-card" key={r.id}>

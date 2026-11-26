@@ -1,7 +1,7 @@
 export default function Ugvc() {
   return (
     <section id="ugvc" className="site-page solo">
-<a className="solo-back mono" href="#/">← Home</a><div className="page-head"><div className="mono">04 — UGVC</div><h1>Unmanned Ground<br />Vehicle Challenge.</h1><p>The team’s appearances at the UGV Challenge held alongside ICMTC in Cairo.</p></div>
+<a className="solo-back mono" href="#/">← Home</a><div className="page-head"><div className="mono">UGVC</div><h1>Unmanned Ground<br />Vehicle Challenge.</h1><p>The team’s appearances at the UGV Challenge held alongside ICMTC in Cairo.</p></div>
  <section className="ugvc-intro" aria-labelledby="ugvc-avni-title">
   <img src="/ugvc-avni.png" alt="AVNI, UGV-DTU’s autonomous four-wheeled rover" />
   <div className="ugvc-intro-copy">

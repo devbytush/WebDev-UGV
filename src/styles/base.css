@@ -261,7 +261,6 @@ body.page main,body.page #team{display:block}
 .contact-line{padding:14px 0;border-bottom:1px solid var(--b1);color:var(--t2)}
 .contact-line strong{display:block;color:var(--t1);font-weight:500}
 .contact-line a{text-decoration:underline;text-underline-offset:4px}
-.contact-note{color:var(--t3);font-size:12px;margin-top:18px}
 .page-cta{display:inline-flex;margin-top:26px;padding:13px 18px;border:1px solid var(--b3);font:11px var(--mono);letter-spacing:.12em;text-transform:uppercase}
 .skip-council{position:absolute;left:0;top:0;width:48%;height:100%;z-index:4;cursor:ns-resize}
 @media(max-width:980px){nav .l{gap:14px;font-size:12px}.page-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sponsor-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -533,7 +532,7 @@ footer{padding:28px var(--px);flex-direction:column;align-items:center;text-alig
 /* --- fleet: cylindrical roller table --- */
 .roller{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;align-items:stretch;max-width:940px;margin:0 auto;text-align:left}
 .roll-main,.roll-side{border:1px solid var(--b2);background:rgba(11,11,12,.6);border-radius:4px}
-.roll-main{padding:14px 14px 12px;display:grid;gap:8px;align-content:start}
+.roll-main{padding:14px 14px 12px;display:grid;gap:8px;align-content:start;align-self:center}
 .roll-head,.drum-row{display:grid;grid-template-columns:40px minmax(0,1.1fr) 52px minmax(0,1.5fr) 20px;align-items:center;column-gap:10px;padding:0 16px}
 .roll-head{padding:0 17px 9px;font:500 10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--t3);border-bottom:1px solid var(--b1)}
 .drum{position:relative;height:300px;perspective:760px;perspective-origin:50% 50%;overflow:hidden;cursor:grab;outline:0;user-select:none;touch-action:pan-y;-webkit-mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent)}

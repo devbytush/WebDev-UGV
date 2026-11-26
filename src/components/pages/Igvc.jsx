@@ -1,7 +1,7 @@
 export default function Igvc() {
   return (
     <section id="igvc" className="site-page solo">
-<a className="solo-back mono" href="#/">← Home</a><div className="page-head"><div className="mono">06 — IGVC</div><h1>Intelligent Ground<br />Vehicle Competition.</h1><p>The team’s long-running international stage for autonomous navigation, design and cybersecurity, hosted at Oakland University, USA.</p></div>
+<a className="solo-back mono" href="#/">← Home</a><div className="page-head"><div className="mono">IGVC</div><h1>Intelligent Ground<br />Vehicle Competition.</h1><p>The team’s long-running international stage for autonomous navigation, design and cybersecurity, hosted at Oakland University, USA.</p></div>
  <section className="ugvc-intro" aria-labelledby="igvc-ashwini-title">
   <img src="/igvc-ashwini.png" alt="Ashwini, UGV-DTU’s autonomous ground vehicle for outdoor navigation" />
   <div className="ugvc-intro-copy">

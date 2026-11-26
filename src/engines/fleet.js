@@ -8,10 +8,29 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 const activeModelCleanups=new Set();
 const MAX_OUTLINE_INDICES=60000;
 const cadBaseColor=compact=>compact&&document.documentElement.getAttribute('data-theme')==='light'?0x59636f:0xc6cbd2;
+const imageOnlyBots=new Set(['Agni','Airawat','Kurm']);
 
 export function disposeBotModel(){
   activeModelCleanups.forEach(cleanup=>cleanup());
   activeModelCleanups.clear();
+}
+
+function showBotImage(container,bot){
+  container.dataset.modelState='image';
+  const image=document.createElement('img');
+  image.className='bot-profile-image';
+  image.alt=`${bot.n} vehicle`;
+  image.decoding='async';
+  image.src=bot.image;
+  image.onerror=()=>{
+    container.dataset.modelState='error';
+    const status=document.createElement('div');
+    status.className='model-status';
+    status.setAttribute('role','alert');
+    status.textContent=`Could not load ${bot.n} image.`;
+    container.replaceChildren(status);
+  };
+  container.replaceChildren(image);
 }
 
 function showBotModel(container,botName,{compact=false}={}){
@@ -241,7 +260,8 @@ export function showBot(i){
   document.getElementById('bot-t').textContent=b.n;
   const hero=document.getElementById('bot-hero');
   hero.dataset.bot=b.n;
-  showBotModel(hero,b.n);
+  if(imageOnlyBots.has(b.n))showBotImage(hero,b);
+  else showBotModel(hero,b.n);
 document.getElementById('bot-d').textContent=b.d;
   document.getElementById('bot-s').innerHTML=specRows(b.s);
   document.getElementById('bot-sw').innerHTML=BOTS.map((x,j)=>`<a href="#/bot/${j+1}" class="${j===i?'active':''}">0${j+1} ${x.n}</a>`).join('');
@@ -261,21 +281,8 @@ const rows=[...cyl.children];
 let pos=2.4,target=0,sel=-1,raf=0,drag=null,suppress=false,started=false,lock=0,engaged=false;
 const mod=k=>((k%N)+N)%N;
 const near=i=>{let d=mod(i-mod(Math.round(target)));if(d>N/2)d-=N;return d};
-const fleetQuotes=[
-  'Build it, test it, break it, learn from it, build it better.',
-  'A robot is only as good as the team that keeps asking why.',
-  'Measure twice. Machine once. Test until it works everywhere.',
-  'Every sensor tells a story; engineering is learning how to listen.',
-  'The best route is the one your robot can safely find for itself.',
-  'Small improvements in the workshop become big moments in the field.',
-  'Good robotics is where curious minds meet careful hands.',
-  'From first sketch to first drive: progress is built one iteration at a time.'
-];
-let lastFleetQuote=-1;
 function fill(i){const b=BOTS[i];info.innerHTML=String(i+1).padStart(2,'0')+' / '+String(N).padStart(2,'0')+'<span class="rhint"> · drag, click or ↑↓ to roll</span>';
  side.innerHTML=`<div class="rs-photo"><img class="rs-image" src="${b.image}" alt="${b.n}" loading="lazy" decoding="async"></div><div class="rs-body"><h3>${b.n}</h3><div class="specs">${specRows(b.s.slice(0,3))}</div><a class="btn p" href="#/bot/${i+1}">Open ${b.n} profile ↗</a></div>`;
- const quoteIndex=(()=>{let next;do{next=Math.floor(Math.random()*fleetQuotes.length)}while(next===lastFleetQuote);lastFleetQuote=next;return next})();
- const quote=document.getElementById('fleetQuote');quote.querySelector('p').textContent=fleetQuotes[quoteIndex];quote.querySelector('cite').textContent='FIELD NOTE '+String(quoteIndex+1).padStart(2,'0');
 }
 function render(){
  rows.forEach((el,i)=>{const a=wrap((pos-i)*STEP);

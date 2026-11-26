@@ -43,8 +43,8 @@ export default function Visuals() {
   return (
     <section id="visuals" className="site-page">
       <div className="page-head visuals-intro">
-        <div className="mono">10 — Visual archive</div>
-        <h1>Moments in<br />motion.</h1>
+        <div className="mono">07 — Visual archive</div>
+        <h1>Behind the<br />scenes</h1>
         <p>A collection of the machines, people, workshops and competition moments behind UGV-DTU.</p>
       </div>
       <div

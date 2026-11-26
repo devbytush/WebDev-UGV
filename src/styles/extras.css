@@ -78,6 +78,8 @@ html[data-theme="light"] .about-copy,html[data-theme="light"] .page-head,html[da
  background:linear-gradient(145deg,rgba(255,255,255,.86),rgba(255,255,255,.68));
  box-shadow:var(--rim),0 24px 48px -28px rgba(24,36,60,.30)}
 html[data-theme="light"] .page-head h1,html[data-theme="light"] .about-copy p{text-shadow:none}
+.about-overview>.page-head{position:static;width:auto;max-width:none;margin:0;padding:0;border:0;border-radius:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+.about-overview>.page-head h1{margin:0 0 12px}
 /* on inner pages the 3D scene sits further back */
 body.pg #bg{filter:blur(6px) saturate(.6) brightness(.7);opacity:.6}
 html[data-theme="light"] body.pg #bg{filter:blur(6px) saturate(.55) brightness(1.05);opacity:.5}
@@ -100,6 +102,8 @@ html:not([data-theme="light"]) .page-head h1{text-shadow:none}
 .sponsor-tile:hover{transform:translateY(-3px);border-color:var(--b3)}
 .sponsor-logo{width:100%;height:112px;padding:18px 22px;border-radius:12px;background:#f1f3f7;filter:none;display:flex;align-items:center;justify-content:center;font-size:0}
 .sponsor-logo img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.sponsor-logo .blend-white{mix-blend-mode:multiply}
+.sponsor-logo-text{font:600 clamp(13px,1.5vw,19px)/1.2 var(--display);letter-spacing:-.03em;color:#303947;text-align:center}
 .sponsor-tile small{display:block;text-align:center;font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--t3)}
 [data-theme="light"] .sponsor-logo{background:#fff;border:1px solid var(--b2)}
 @media(max-width:700px){.sponsor-grid{gap:10px}.sponsor-tile{flex-basis:calc(50% - 5px);min-width:0;padding:8px;border-radius:14px}.sponsor-logo{height:84px;padding:12px 14px}}

@@ -10,7 +10,9 @@ export default function Sponsors() {
       <div className="sponsor-grid">
         {SPONSORS.map((s, i) => (
           <div className="sponsor-tile" key={s.name}>
-            <div className="sponsor-logo"><img src={s.logo} alt={s.name} loading="lazy" /></div>
+            <div className="sponsor-logo">
+              {s.logo ? <img className={s.name === "OnlyScrews" ? "blend-white" : undefined} src={s.logo} alt={s.name} loading="lazy" /> : <span className="sponsor-logo-text">{s.name}</span>}
+            </div>
             <small>Partner {String(i + 1).padStart(2, "0")}</small>
           </div>
         ))}

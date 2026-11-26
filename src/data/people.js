@@ -1,6 +1,6 @@
 import { COUNCIL, DEPARTMENTS } from './teamData';
 
-const LEAD_ROLES = /^(Captain|Vice-Captain|Team Manager|Treasurer)$/;
+const LEAD_ROLES = /^(Captain|Vice-Captain|Team Manager|Treasurer|R&D Director)$/;
 export const LEADERSHIP = COUNCIL.filter((p) => LEAD_ROLES.test(p.role));
 const headsOf = (re) => COUNCIL.filter((p) => re.test(p.role));
 
