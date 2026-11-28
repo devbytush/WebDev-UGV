@@ -5,7 +5,6 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 import { cl, CALM, sst, glideState } from '../lib/motion';
 import { PR } from '../data/showcase';
 import { specRows } from '../lib/specs';
-import { requestModelAccess } from '../lib/modelAccess';
 
 export default function showcase() {
   if (window.__eng_showcase) return;
@@ -30,15 +29,10 @@ function rover(four){const g=new THREE.Group();bx(g,2.3,.5,1.5,0,.75,0);bx(g,1.9
 if(four){[[-.8,.8],[-.8,-.8],[.8,.8],[.8,-.8]].forEach(([x,z])=>wh(g,.42,.3,x,.42,z*1.05));bx(g,.1,.9,.1,.9,1.6,0,M2)}else{wh(g,.42,.3,.5,.42,.9);wh(g,.42,.3,.5,.42,-.9);wh(g,.2,.2,-.95,.2,0)}return g}
 function drone(){const g=new THREE.Group();g.position.y=.6;bx(g,.9,.22,.9,0,1,0,M3);bx(g,3,.06,.14,0,1,0,M2);bx(g,.14,.06,3,0,1,0,M2);[[1.4,0],[-1.4,0],[0,1.4],[0,-1.4]].forEach(([x,z])=>{add(g,new THREE.CylinderGeometry(.5,.5,.03,28),x,1.1,z,M3)});return g}
 const MD=[rover(false),rover(true),drone()];MD.forEach(m=>{m.position.x=-1.4;S.add(m)});
-function loadProjectModel(file,index,name,onDone){
-const finish=error=>{
-if(error)console.error(`Could not load or prepare ${name} project model.`,error);
-onDone(error);
-};
+function loadProjectModel(file,index,name){
 new GLTFLoader().load(file,gltf=>{
-try{
 const fallback=MD[index],pivot=new THREE.Group(),model=gltf.scene,bounds=new THREE.Box3().setFromObject(model),size=bounds.getSize(new THREE.Vector3()),center=bounds.getCenter(new THREE.Vector3()),largest=Math.max(size.x,size.y,size.z);
-if(!largest)throw new Error(`${name} project model has no visible geometry.`);
+if(!largest){console.error(`${name} project model has no visible geometry.`);return}
 const scale=3*(index===2?1.35:1)/(index===2?largest:size.y||largest);
 model.scale.setScalar(scale);
 if(index===2){
@@ -60,49 +54,11 @@ const shadedMaterials=materials.map(material=>{const shaded=material.clone();sha
 node.material=Array.isArray(node.material)?shadedMaterials:shadedMaterials[0];
 });
 pivot.add(model);pivot.position.copy(fallback.position);pivot.visible=fallback.visible;S.add(pivot);fallback.visible=false;S.remove(fallback);MD[index]=pivot;
-finish();
-}catch(error){finish(error)}
-},undefined,finish);
+},undefined,error=>console.error(`Could not load ${name} model in the Projects showcase.`,error));
 }
-const modelAccessButton=document.getElementById('modelAccessButton'),modelAccessStatus=document.getElementById('modelAccessStatus');
-const projectModels=[
- ['/api/models/ashwini.glb',0,'Ashwini'],
- ['/api/models/avni.glb',1,'Avni'],
- ['/api/models/valkyrie.glb',2,'Valkyrie']
-];
-function loadProjectModels(){
- let remaining=projectModels.length,failed=false;
- projectModels.forEach(([file,index,name])=>loadProjectModel(file,index,name,error=>{
-  failed=failed||Boolean(error);
-  remaining-=1;
-  if(remaining)return;
-  if(failed){
-   modelAccessStatus.textContent='Some detailed models could not load. Reload the page to retry.';
-   modelAccessButton.disabled=true;
-   return;
-  }
-  modelAccessStatus.textContent='Detailed models unlocked for this session.';
-  modelAccessButton.hidden=true;
- }));
-}
-modelAccessButton.addEventListener('click',async()=>{
- modelAccessButton.disabled=true;
- modelAccessStatus.hidden=false;
- modelAccessStatus.textContent='Checking model access…';
- try{
-  if(!await requestModelAccess()){
-   modelAccessButton.disabled=false;
-   modelAccessStatus.textContent='Detailed models remain locked.';
-   return;
-  }
-  modelAccessStatus.textContent='Loading protected CAD models…';
-  loadProjectModels();
- }catch(error){
-  console.error('Could not unlock protected project models.',error);
-  modelAccessButton.disabled=false;
-  modelAccessStatus.textContent='Model access is unavailable. Please try again later.';
- }
-});
+loadProjectModel('/ashwini.glb',0,'Ashwini');
+loadProjectModel('/avni.glb',1,'Avni');
+loadProjectModel('/valkyrie.glb',2,'Valkyrie');
 function rz(){const k=document.querySelector('#show .stick'),w=k.clientWidth||innerWidth,h=k.clientHeight||innerHeight;R.setSize(w,h,false);C.aspect=w/h;C.position.set(w<800?7:5.2,w<800?4.4:3.4,w<800?8:6);C.lookAt(0,w<800?-.8:.9,0);MD.forEach(m=>{m.position.x=w<800?0:-1.4});C.updateProjectionMatrix()}rz();addEventListener('resize',rz);
 const stk=document.querySelector('#show .stick'),sh=document.getElementById('show'),pn=document.getElementById('pn'),rb=[...document.querySelectorAll('#rail b')];let cur=-1,pp=0,targetP=0;
 let drag=null,yawOffset=0;

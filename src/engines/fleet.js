@@ -4,7 +4,6 @@ import { specRows } from '../lib/specs';
 import THREE from '../lib/threeLegacy';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
-import { requestModelAccess } from '../lib/modelAccess';
 
 const activeModelCleanups=new Set();
 const MAX_OUTLINE_INDICES=60000;
@@ -29,13 +28,13 @@ function showBotImage(container,bot){
     status.className='model-status';
     status.setAttribute('role','alert');
     status.textContent=`Could not load ${bot.n} image.`;
-    image.replaceWith(status);
+    container.replaceChildren(status);
   };
   container.replaceChildren(image);
 }
 
-function loadBotModel(container,botName,{compact=false}={}){
-  const modelFile=`/api/models/${botName.toLowerCase()}.glb`;
+function showBotModel(container,botName,{compact=false}={}){
+  const modelFile=`/${botName.toLowerCase()}.glb`;
   container.dataset.modelState='loading';
   container.innerHTML=`<div class="model-status" role="status">Loading ${botName} CAD model…</div>`;
 
@@ -254,37 +253,6 @@ function loadBotModel(container,botName,{compact=false}={}){
   return cleanup;
 }
 
-function showProtectedBotModel(container,bot){
-  showBotImage(container,bot);
-  container.dataset.modelState='locked';
-  const button=document.createElement('button');
-  button.type='button';
-  button.className='btn model-access-btn';
-  button.textContent='Unlock detailed model';
-  const status=document.createElement('span');
-  status.className='mono model-access-status';
-  status.setAttribute('role','status');
-  status.hidden=true;
-  container.append(button,status);
-  button.addEventListener('click',async()=>{
-    button.disabled=true;
-    status.hidden=false;
-    status.textContent='Checking model access…';
-    try{
-      if(!await requestModelAccess()){
-        button.disabled=false;
-        status.textContent='Detailed model remains locked.';
-        return;
-      }
-      loadBotModel(container,bot.n);
-    }catch(error){
-      console.error(`Could not unlock ${bot.n} model.`,error);
-      button.disabled=false;
-      status.textContent='Model access is unavailable. Please try again later.';
-    }
-  });
-}
-
 export function showBot(i){
   const b=BOTS[i],n=BOTS.length;
   disposeBotModel();
@@ -293,7 +261,7 @@ export function showBot(i){
   const hero=document.getElementById('bot-hero');
   hero.dataset.bot=b.n;
   if(imageOnlyBots.has(b.n))showBotImage(hero,b);
-  else showProtectedBotModel(hero,b);
+  else showBotModel(hero,b.n);
 document.getElementById('bot-d').textContent=b.d;
   document.getElementById('bot-s').innerHTML=specRows(b.s);
   document.getElementById('bot-sw').innerHTML=BOTS.map((x,j)=>`<a href="#/bot/${j+1}" class="${j===i?'active':''}">0${j+1} ${x.n}</a>`).join('');

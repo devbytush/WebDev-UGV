@@ -10,9 +10,6 @@
 
 # production
 /build
-/private-models/
-/.dev.vars*
-/.wrangler/
 
 # misc
 .DS_Store
