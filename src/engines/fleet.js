@@ -4,6 +4,7 @@ import { specRows } from '../lib/specs';
 import THREE from '../lib/threeLegacy';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { requestModelAccess } from '../lib/modelAccess';
 
 const activeModelCleanups=new Set();
 const MAX_OUTLINE_INDICES=60000;
@@ -28,13 +29,13 @@ function showBotImage(container,bot){
     status.className='model-status';
     status.setAttribute('role','alert');
     status.textContent=`Could not load ${bot.n} image.`;
-    container.replaceChildren(status);
+    image.replaceWith(status);
   };
   container.replaceChildren(image);
 }
 
-function showBotModel(container,botName,{compact=false}={}){
-  const modelFile=`/${botName.toLowerCase()}.glb`;
+function loadBotModel(container,botName,{compact=false}={}){
+  const modelFile=`/api/models/${botName.toLowerCase()}.glb`;
   container.dataset.modelState='loading';
   container.innerHTML=`<div class="model-status" role="status">Loading ${botName} CAD model…</div>`;
 
@@ -211,7 +212,7 @@ function showBotModel(container,botName,{compact=false}={}){
         container.querySelector('.model-status')?.remove();
         const hint=document.createElement('span');
         hint.className='model-hint';
-        hint.textContent='Drag to rotate · scroll to zoom';
+        hint.textContent='';
         hint.setAttribute('aria-hidden','true');
         container.appendChild(hint);
         let lastRender=0;
@@ -241,7 +242,7 @@ function showBotModel(container,botName,{compact=false}={}){
       const status=document.createElement('div');
       status.className='model-status';
       status.setAttribute('role','alert');
-      status.textContent=`Could not load ${botName}’s model. Add the exported file at public/${modelFile.slice(1)}.`;
+      status.textContent=`Could not load ${botName}’s model.`;
       container.appendChild(status);
     });
   }catch(error){
@@ -253,6 +254,37 @@ function showBotModel(container,botName,{compact=false}={}){
   return cleanup;
 }
 
+function showProtectedBotModel(container,bot){
+  showBotImage(container,bot);
+  container.dataset.modelState='locked';
+  const button=document.createElement('button');
+  button.type='button';
+  button.className='btn model-access-btn';
+  button.textContent='Unlock detailed model';
+  const status=document.createElement('span');
+  status.className='mono model-access-status';
+  status.setAttribute('role','status');
+  status.hidden=true;
+  container.append(button,status);
+  button.addEventListener('click',async()=>{
+    button.disabled=true;
+    status.hidden=false;
+    status.textContent='Checking model access…';
+    try{
+      if(!await requestModelAccess()){
+        button.disabled=false;
+        status.textContent='Detailed model remains locked.';
+        return;
+      }
+      loadBotModel(container,bot.n);
+    }catch(error){
+      console.error(`Could not unlock ${bot.n} model.`,error);
+      button.disabled=false;
+      status.textContent='Model access is unavailable. Please try again later.';
+    }
+  });
+}
+
 export function showBot(i){
   const b=BOTS[i],n=BOTS.length;
   disposeBotModel();
@@ -261,7 +293,7 @@ export function showBot(i){
   const hero=document.getElementById('bot-hero');
   hero.dataset.bot=b.n;
   if(imageOnlyBots.has(b.n))showBotImage(hero,b);
-  else showBotModel(hero,b.n);
+  else showProtectedBotModel(hero,b);
 document.getElementById('bot-d').textContent=b.d;
   document.getElementById('bot-s').innerHTML=specRows(b.s);
   document.getElementById('bot-sw').innerHTML=BOTS.map((x,j)=>`<a href="#/bot/${j+1}" class="${j===i?'active':''}">0${j+1} ${x.n}</a>`).join('');
@@ -278,10 +310,10 @@ const wrap=a=>((a+PER/2)%PER+PER)%PER-PER/2;
 cyl.style.transform='translateZ('+(-R)+'px)';
 cyl.innerHTML=BOTS.map((b,i)=>`<a class="drum-row" href="#/bot/${i+1}" data-i="${i}" draggable="false"><span class="n">0${i+1}</span><span class="v">${b.n}</span><span class="y">${b.platform}</span><span class="d">${b.focus}</span><span class="a">↗</span></a>`).join('');
 const rows=[...cyl.children];
-let pos=2.4,target=0,sel=-1,raf=0,drag=null,suppress=false,started=false,lock=0,engaged=false;
+let pos=2.4,target=0,sel=-1,raf=0,drag=null,suppress=false,started=false,lock=0;
 const mod=k=>((k%N)+N)%N;
 const near=i=>{let d=mod(i-mod(Math.round(target)));if(d>N/2)d-=N;return d};
-function fill(i){const b=BOTS[i];info.innerHTML=String(i+1).padStart(2,'0')+' / '+String(N).padStart(2,'0')+'<span class="rhint"> · drag, click or ↑↓ to roll</span>';
+function fill(i){const b=BOTS[i];info.innerHTML=String(i+1).padStart(2,'0')+' / '+String(N).padStart(2,'0');
  side.innerHTML=`<div class="rs-photo"><img class="rs-image" src="${b.image}" alt="${b.n}" loading="lazy" decoding="async"></div><div class="rs-body"><h3>${b.n}</h3><div class="specs">${specRows(b.s.slice(0,3))}</div><a class="btn p" href="#/bot/${i+1}">Open ${b.n} profile ↗</a></div>`;
 }
 function render(){
@@ -299,14 +331,11 @@ render();
 new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){started=true;o.disconnect();kick()}},{threshold:.3}).observe(drum);
 document.getElementById('rUp').onclick=()=>go(Math.round(target)-1);
 document.getElementById('rDn').onclick=()=>go(Math.round(target)+1);
-// wheel only rolls the drum once you have engaged with it, so it never traps normal page scrolling
-drum.addEventListener('wheel',e=>{if(!engaged||!e.deltaY)return;e.preventDefault();const now=performance.now();if(now-lock<170)return;lock=now;go(Math.round(target)+Math.sign(e.deltaY))},{passive:false});
-drum.addEventListener('focus',()=>engaged=true);drum.addEventListener('blur',()=>engaged=false);
-drum.addEventListener('pointerleave',()=>{if(document.activeElement!==drum)engaged=false});
+drum.addEventListener('wheel',e=>{if(e.ctrlKey||!e.deltaY)return;e.preventDefault();const now=performance.now();if(now-lock<170)return;lock=now;go(Math.round(target)+Math.sign(e.deltaY))},{passive:false});
 drum.addEventListener('keydown',e=>{const t=Math.round(target);if(e.key==='ArrowDown'||e.key==='ArrowRight'){e.preventDefault();go(t+1)}else if(e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault();go(t-1)}else if(e.key==='Enter'){location.hash='#/bot/'+(sel+1)}});
 rows.forEach((r,i)=>r.addEventListener('focus',()=>{if(r.matches(':focus-visible'))go(Math.round(target)+near(i))}));
 drum.addEventListener('dragstart',e=>e.preventDefault());
-drum.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||e.button)return;engaged=true;drag={y:e.clientY,p:target,moved:false};started=true;kick();drum.classList.add('grab')});
+drum.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||e.button)return;drag={y:e.clientY,p:target,moved:false};started=true;kick();drum.classList.add('grab')});
 addEventListener('pointermove',e=>{if(!drag)return;const dy=e.clientY-drag.y;if(Math.abs(dy)>4)drag.moved=true;target=drag.p-dy/PITCH;kick()});
 addEventListener('pointerup',()=>{if(!drag)return;suppress=drag.moved;drag=null;drum.classList.remove('grab');go(target);setTimeout(()=>suppress=false,0)});
 cyl.addEventListener('click',e=>{const r=e.target.closest('.drum-row');if(!r)return;if(suppress){e.preventDefault();return}const d=near(+r.dataset.i);if(d!==0){e.preventDefault();go(Math.round(target)+d)}});

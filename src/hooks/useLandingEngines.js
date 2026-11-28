@@ -1,5 +1,4 @@
 import { useEffect } from 'react';
-import typing from '../engines/typing';
 import world from '../engines/world';
 import brandIntro from '../engines/brandIntro';
 import heroUgv from '../engines/heroUgv';
@@ -11,7 +10,6 @@ export default function useLandingEngines() {
   useEffect(() => {
     world();
     brandIntro();
-    typing();
     heroUgv();
     heroStats();
   }, []);

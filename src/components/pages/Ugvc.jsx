@@ -5,10 +5,9 @@ export default function Ugvc() {
  <section className="ugvc-intro" aria-labelledby="ugvc-avni-title">
   <img src="/ugvc-avni.png" alt="AVNI, UGV-DTU’s autonomous four-wheeled rover" />
   <div className="ugvc-intro-copy">
-   <span className="mono">Introducing the Rover</span>
    <h2 id="ugvc-avni-title">AVNI</h2>
-   <p><strong>Avni</strong> is UGV-DTU's flagship rover engineered specifically to conquer the UGVC challenge. Built from the ground up, Avni combines a rugged all-terrain physical layout with a state-of-the-art sensory and compute payload.</p>
-   <p>Avni features high-precision sensor rigs, custom suspension kinematics, and a decentralized ROS 2-based autonomy architecture designed to execute complex search, rescue, and mapping tasks fully autonomously.</p>
+   <p><strong>Avni</strong> is UGV-DTU’s rover for the Unmanned Ground Vehicle Challenge. Its published profile lists custom suspension kinematics, a decentralized ROS 2 autonomy architecture, and an integrated sensing and computing payload.</p>
+   <p>Component-level specifications are not available. The published profile describes the vehicle’s suspension, autonomy software and onboard payload.</p>
   </div>
  </section>
  <div className="page-grid">

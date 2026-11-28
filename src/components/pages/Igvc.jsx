@@ -1,14 +1,13 @@
 export default function Igvc() {
   return (
     <section id="igvc" className="site-page solo">
-<a className="solo-back mono" href="#/">← Home</a><div className="page-head"><div className="mono">IGVC</div><h1>Intelligent Ground<br />Vehicle Competition.</h1><p>The team’s long-running international stage for autonomous navigation, design and cybersecurity, hosted at Oakland University, USA.</p></div>
+<a className="solo-back mono" href="#/">← Home</a><div className="page-head"><div className="mono">IGVC</div><h1>Intelligent Ground<br />Vehicle Competition.</h1><p>An annual competition in autonomous navigation, vehicle design and cybersecurity, hosted by Oakland University.</p></div>
  <section className="ugvc-intro" aria-labelledby="igvc-ashwini-title">
   <img src="/igvc-ashwini.png" alt="Ashwini, UGV-DTU’s autonomous ground vehicle for outdoor navigation" />
   <div className="ugvc-intro-copy">
-   <span className="mono">Introducing</span>
    <h2 id="igvc-ashwini-title">Ashwini</h2>
-   <p><strong>Ashwini</strong> is UGV-DTU’s flagship ground vehicle engineered for the Intelligent Ground Vehicle Competition (IGVC). Ashwini is built specifically for autonomous outdoor navigation on grass and varied terrain, utilizing a highly integrated sensor suite and processing stack to complete mission course profiles without human intervention.</p>
-   <p>Its architecture highlights high-performance perception systems (cameras and LiDAR) coupled with sophisticated path planning algorithms (dynamic window approach, A* search, and trajectory optimization) to detect course lanes, bypass obstacles, and target global waypoints reliably.</p>
+   <p><strong>Ashwini</strong> is UGV-DTU’s autonomous ground vehicle for IGVC. It is designed to navigate outdoor courses over grass and varied terrain without human intervention.</p>
+   <p>Its camera and LiDAR systems support lane detection and obstacle avoidance. The navigation stack uses Dynamic Window Approach (DWA), A* search and trajectory optimization to plan routes to course waypoints.</p>
   </div>
  </section>
  <div className="page-grid">

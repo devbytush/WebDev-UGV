@@ -13,7 +13,7 @@ const blogIndex = [
     slug: "open-house-2025",
     title: "Open House 2025: Showcasing Valkyrie & UGV Ashwini",
     excerpt:
-      "Showcasing Valkyrie and UGV Ashwini at Open House 2025—where engineering meets real-world application.",
+      "The team presented Valkyrie and UGV Ashwini at Open House 2025.",
     category: "Events & Outreach",
     author: "UGV-DTU",
     date: "Nov 2025",
@@ -24,7 +24,7 @@ const blogIndex = [
     title: "Perception System of Valkyrie",
     excerpt:
       "Breaking down sensors, vision pipelines and data fusion for ISDC 2026.",
-    category: "AI / ML",
+    category: "Perception",
     author: "UGV-DTU",
     date: "Dec 2025",
     file: "/blogs/perception-system-of-valkyrie.md",

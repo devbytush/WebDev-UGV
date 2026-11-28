@@ -35,7 +35,7 @@ ROS 2 was designed to address the limitations of ROS 1 and to support production
 - Lifecycle-managed nodes
 - Better support for embedded and edge devices
 
-These capabilities make ROS 2 ideal for autonomous vehicles, drones, and mobile robots operating in dynamic environments.
+These capabilities support autonomous vehicles, drones and mobile robots operating in changing conditions.
 
 ---
 
@@ -71,7 +71,7 @@ Common approaches include:
 - GPS-IMU sensor fusion
 - Visual or LiDAR-based localization
 
-ROS 2 enables localization systems to run concurrently with mapping and perception using separate nodes and topics, allowing high flexibility and robustness.
+ROS 2 allows localization, mapping and perception nodes to run concurrently and exchange data through topics.
 
 ---
 
@@ -142,17 +142,17 @@ ROS 2 addresses many of these challenges through DDS configuration, real-time ex
 ## Future Directions
 
 Modern autonomy stacks are increasingly incorporating:
-- Machine learning for perception and decision-making
-- Sensor fusion for improved robustness
-- Adaptive planning and learning-based control
+- Computer vision for lane and obstacle detection
+- Sensor fusion for reliable state estimation
+- Adaptive path planning and vehicle control
 
-ROS 2 provides the flexibility needed to integrate these advanced capabilities while maintaining system stability.
+ROS 2 supports modular integration of these components while maintaining clear interfaces between system layers.
 
 ---
 
 ## Conclusion
 
-Designing an autonomy stack with ROS 2 enables the development of robust, scalable, and production-ready autonomous systems. By structuring the system into modular layers—perception, localization, planning, and control—teams can build reliable autonomy while maintaining flexibility for future expansion.
+ROS 2 supports modular autonomy software that can be tested and maintained. Separating perception, localization, planning and control makes system behavior easier to validate and update.
 
 ROS 2’s architecture, communication model, and lifecycle management make it a powerful foundation for autonomous ground vehicles, drones, and robotic research platforms.
 

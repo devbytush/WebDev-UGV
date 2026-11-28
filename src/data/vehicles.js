@@ -29,10 +29,10 @@ export const BOTS = [
     platform: 'UGV',
     focus: 'UGVC · autonomy',
     image: avniImage,
-    d: 'Avni is the team’s flagship UGV rover for the Unmanned Ground Vehicle Challenge (UGVC). Its published profile highlights custom suspension kinematics, a decentralized ROS 2-based autonomy architecture, and an integrated sensing and computing payload. Component-level specifications have not been published.',
+    d: 'Avni is UGV-DTU’s rover for the Unmanned Ground Vehicle Challenge (UGVC). Its published profile lists custom suspension kinematics, a decentralized ROS 2 autonomy architecture, and an integrated sensing and computing payload. Component-level specifications have not been published.',
     s: [
       'Competition — Unmanned Ground Vehicle Challenge',
-      'Platform — Flagship UGV rover',
+      'Platform — UGVC rover',
       'Suspension — Custom kinematics',
       'Software — Decentralized ROS 2 architecture',
       'Payload — Integrated sensing and computing'
@@ -43,13 +43,13 @@ export const BOTS = [
     platform: 'UAV',
     focus: 'Perception · sensing',
     image: valkyrieImage,
-    d: 'Valkyrie is a manually operated UAV built around environmental sensing and real-time situational awareness. Its documented payload measures temperature, humidity and gas concentration, and includes separate FPV and imaging cameras. Sensor readings are sent to a ground station over telemetry for live monitoring and later analysis.',
+    d: 'Valkyrie is a manually operated UAV with temperature, humidity and gas sensors, FPV and imaging cameras. Telemetry sends sensor readings to a ground station for live monitoring and later review.',
     s: [
       'Platform — Manually operated UAV',
       'Environmental sensors — Temperature · humidity · gas',
       'Vision — FPV navigation camera · imaging camera',
       'Telemetry — Live sensor data to ground station',
-      'Planned work — ML inference · sensor fusion · anomaly detection'
+      'Planned work — sensor calibration · telemetry logging'
     ]
   },
   {

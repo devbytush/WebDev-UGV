@@ -64,6 +64,23 @@ html[data-theme="light"] .hero-stats{background:linear-gradient(145deg,rgba(255,
 
 @media(max-width:1000px){.hero-bubble{justify-self:center;width:100%}}
 @media(max-width:520px){.hero-bubble{padding:20px 16px;border-radius:24px}.brand-word b{font-size:clamp(28px,10vw,52px)}}
+@media(max-width:760px){
+ #home{grid-template-columns:minmax(0,1fr);min-width:0}
+ #home>.hero-bubble,#home>.hero-ugv,#home>.hero-stats{width:100%;min-width:0}
+ #home>.hero-ugv{max-width:560px}
+ #brandTrail{display:none}
+}
+@media(max-width:520px){
+ html .hero-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%;padding:16px 10px}
+ .hero-stats div{min-width:0}
+ .hero-stats .mono{font-size:8px;letter-spacing:.06em;line-height:1.3}
+}
+@media(max-width:380px){
+ .hero-bubble{padding-inline:14px}
+ .hero-brand-lockup{gap:8px}
+ .hero-logo{width:clamp(52px,17vw,64px)}
+ .brand-word b{font-size:clamp(25px,9vw,32px)}
+}
 @media(prefers-reduced-motion:reduce){.hero-bubble::before{transition:none;opacity:1;transform:none}}
 
 /* ============ readable text plates: copy never sits directly on the 3D scene ============ */
@@ -72,7 +89,9 @@ html[data-theme="light"] .hero-stats{background:linear-gradient(145deg,rgba(255,
  -webkit-backdrop-filter:blur(20px) saturate(1.3);backdrop-filter:blur(20px) saturate(1.3);
  box-shadow:var(--rim),0 28px 56px -30px rgba(0,0,0,.75)}
 .about-copy{padding:clamp(22px,3.2vw,40px);gap:18px}
-.page-head,.site-page .page-head{width:fit-content;max-width:min(760px,100%);padding:clamp(20px,3vw,34px) clamp(20px,3.4vw,44px);margin-inline:auto}
+.page-head,.site-page .page-head{width:fit-content;max-width:min(720px,100%);padding:14px clamp(18px,2.4vw,30px);margin:0 auto 28px}
+.page-head h1,.site-page .page-head h1{font-size:clamp(28px,3.8vw,42px);line-height:1.04;letter-spacing:-.05em;margin:8px 0}
+.page-head p,.site-page .page-head p{max-width:560px;font-size:14px;line-height:1.55;margin:0 auto}
 .sec h2.t{display:table;width:fit-content;max-width:100%;padding:12px clamp(20px,3vw,34px);border-radius:20px;margin-inline:auto;text-shadow:none}
 html[data-theme="light"] .about-copy,html[data-theme="light"] .page-head,html[data-theme="light"] .sec h2.t{
  background:linear-gradient(145deg,rgba(255,255,255,.86),rgba(255,255,255,.68));

@@ -2,9 +2,9 @@
 
 ## Introduction
 
-**Valkyrie** is a manually operated unmanned aerial vehicle (UAV) designed with a strong emphasis on environmental awareness and situational sensing. While manual control ensures reliability and informed human decision-making, Valkyrie’s perception system significantly enhances the pilot’s understanding of the surrounding environment by collecting and processing real-time data from multiple onboard sensors.
+**Valkyrie** is a manually operated unmanned aerial vehicle (UAV) developed for the International Space Drone Challenge. Its environmental sensors and cameras provide flight data to the operator and support post-flight review.
 
-The perception system acts as the *eyes and senses* of the drone, enabling it to observe environmental conditions, capture visual data, and transmit critical information to the ground station for monitoring and analysis.
+The perception system combines onboard sensors, cameras and telemetry to record environmental conditions and send data to the ground station.
 
 ![Valkyrie Drone Overview](./images/valkyrie-perception/valkyrie_2.jpg)
 
@@ -12,16 +12,16 @@ The perception system acts as the *eyes and senses* of the drone, enabling it to
 
 ## What is a Perception System?
 
-In robotics and aerial platforms, a **perception system** refers to the combination of sensors, processing units, and communication modules that allow a system to sense and interpret its environment.
+For Valkyrie, the **perception system** includes the sensors, cameras and communications equipment used to collect and transmit flight data.
 
 For Valkyrie, the perception system is designed to:
 
-- Monitor environmental parameters  
-- Capture real-time visual feedback  
-- Transmit sensor data to the operator  
-- Enable future integration with machine learning models  
+- Record environmental parameters
+- Provide live video to the pilot
+- Transmit sensor readings to the ground station
+- Support post-flight image review
 
-This modular design ensures scalability for future autonomy and intelligence upgrades.
+Valkyrie is currently piloted manually; the system supports monitoring and data collection.
 
 ---
 
@@ -35,20 +35,19 @@ Valkyrie is equipped with multiple environmental sensors that continuously measu
 - **Humidity**
 - **Gas concentration**
 
-These sensors allow the drone to gather valuable atmospheric data during flight, making it suitable for a wide range of real-world applications.
+These sensors record atmospheric conditions during flight for monitoring and later review.
 
 ![Environmental Sensors Diagram](./images/valkyrie-perception/sensors.png)
 
-### Applications
+### Data use
 
-Environmental sensor data collected by Valkyrie can be critical for:
+The readings can support:
 
 - Environmental monitoring  
-- Industrial inspection  
-- Disaster response and hazardous area assessment  
-- Research and data collection missions  
+- Flight testing
+- Research and documentation
 
-All sensor readings are transmitted **in real time** via the telemetry system, allowing operators to observe changing environmental conditions as the drone moves through different regions.
+Sensor readings are transmitted to the ground station over telemetry, where operators can review them during flight.
 
 ---
 
@@ -56,7 +55,7 @@ All sensor readings are transmitted **in real time** via the telemetry system, a
 
 ### FPV Camera for Real-Time Navigation
 
-Valkyrie utilizes an **FPV (First Person View) camera** to provide live video feedback to the operator. This enables precise manual navigation and enhanced situational awareness, especially in complex or constrained environments.
+Valkyrie uses an **FPV (First Person View) camera** to provide live video to the pilot for manual navigation.
 
 
 ### Imaging Camera for Data Capture
@@ -67,41 +66,29 @@ In addition to FPV, Valkyrie includes a dedicated imaging camera for:
 - Post-flight analysis  
 - Visual inspection and documentation  
 
-This **dual-camera architecture** separates navigation and data acquisition, improving both flight safety and data quality.
+The FPV camera supports piloting; the imaging camera records photos for post-flight review.
 
 ---
 
-## Machine Learning Integration Potential
+## Current Operation
 
-Although Valkyrie currently operates under manual control, its perception system is architected with **future machine learning integration** in mind.
-
-By collecting structured sensor and visual data over time, machine learning models can be trained to:
-
-- Detect abnormal gas levels  
-- Predict hazardous zones  
-- Classify environmental conditions  
-- Correlate visual data with sensor readings  
-
-This transforms Valkyrie from a simple aerial platform into a **data-generating intelligent system** capable of advanced analysis in future iterations.
+Valkyrie is operated manually. Its current system records sensor readings and camera imagery; autonomous flight is not implemented.
 
 ---
 
 ## Conclusion
 
-The perception system of Valkyrie transforms it from a manually operated drone into a **smart sensing platform**. By integrating environmental sensors, vision systems, and robust onboard computing, Valkyrie achieves real-time situational awareness and enables long-term data-driven intelligence.
-
-As machine learning capabilities are integrated, the perception system will play a central role in enabling smarter decision-making, predictive analysis, and autonomous assistance—making Valkyrie a strong foundation for advanced aerial robotics research.
+Valkyrie combines environmental sensors, two cameras and telemetry on a manually piloted UAV. The system provides live video and sensor readings to the operator and supports post-flight review.
 
 ---
 
 ## Future Work
 
-- Integration of onboard ML inference  
-- Sensor fusion for enhanced perception accuracy  
-- Autonomous decision-support features  
-- Real-time anomaly detection  
+- Sensor calibration and repeatability testing
+- Improved telemetry logging
+- Evaluation of sensor fusion for flight monitoring
 
 ---
 
 **UGV Tech Team – DTU**  
-*Advancing Autonomous Systems through Research and Innovation*# School Outreach Program – Robotics Awareness by Team UGV-DTU
+*Delhi Technological University*# School Outreach Program – Robotics Awareness by Team UGV-DTU

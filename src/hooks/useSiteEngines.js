@@ -1,6 +1,5 @@
 import { useEffect } from 'react';
 import { installAnchorGlide } from '../lib/motion';
-import typing from '../engines/typing';
 import world from '../engines/world';
 import brandIntro from '../engines/brandIntro';
 import heroUgv from '../engines/heroUgv';
@@ -25,7 +24,6 @@ export default function useSiteEngines() {
     safely('anchors', installAnchorGlide);
     safely('world', world);
     safely('brandIntro', brandIntro);
-    safely('typing', typing);
     safely('heroUgv', heroUgv);
     safely('heroStats', heroStats);
     safely('showcase', showcase);

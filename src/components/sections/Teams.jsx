@@ -1,3 +1,5 @@
+import { FaBook, FaBolt, FaGear, FaLaptopCode } from "react-icons/fa6";
+
 export default function Teams() {
   return (
     <>
@@ -11,40 +13,32 @@ export default function Teams() {
     
     <a href="#/software" className="w-slice top active" data-dept="software">
       <div className="w-node">
-        <span className="mono">01</span>
-        <div className="w-bust"></div>
+        <div className="w-bust"><FaLaptopCode className="w-dept-icon" aria-hidden="true" /></div>
         <span className="w-title">Software</span>
-        <span className="w-head-name">Head — Software</span>
       </div>
     </a>
 
     
     <a href="#/mechanical" className="w-slice left" data-dept="mechanical">
       <div className="w-node">
-        <span className="mono">02</span>
-        <div className="w-bust"></div>
+        <div className="w-bust w-bust-gears"><FaGear className="w-dept-icon gear-large" aria-hidden="true" /><FaGear className="w-dept-icon gear-small" aria-hidden="true" /></div>
         <span className="w-title">Mechanical</span>
-        <span className="w-head-name">Head — Mechanical</span>
       </div>
     </a>
 
     
     <a href="#/electrical" className="w-slice right" data-dept="electrical">
       <div className="w-node">
-        <span className="mono">03</span>
-        <div className="w-bust"></div>
+        <div className="w-bust"><FaBolt className="w-dept-icon" aria-hidden="true" /></div>
         <span className="w-title">Electrical</span>
-        <span className="w-head-name">Head — Electrical</span>
       </div>
     </a>
 
     
     <a href="#/research" className="w-slice bottom" data-dept="research">
       <div className="w-node">
-        <span className="mono">04</span>
-        <div className="w-bust"></div>
+        <div className="w-bust"><FaBook className="w-dept-icon" aria-hidden="true" /></div>
         <span className="w-title">Research</span>
-        <span className="w-head-name">Head — Research</span>
       </div>
     </a>
 
@@ -64,7 +58,6 @@ export default function Teams() {
 
     
     <div className="w-hub">
-      <span className="mono" id="wh-idx">01 / 04</span>
       <b id="wh-name">Software</b>
     </div>
   </div>
@@ -73,17 +66,14 @@ export default function Teams() {
   <div className="wheel-dossier">
     <div id="w-preview-card"></div>
     <div className="dossier-meta">
-      <div className="mono" id="wd-idx">01 — Department Dossier</div>
+      <div className="mono" id="wd-idx">01 — Department</div>
       <h3 id="wd-title">Software team</h3>
       <p id="wd-desc">ROS, perception, planning and simulation.</p>
       <div className="dossier-specs">
         <div><span>Department Heads</span><span id="wd-heads">02 Leads</span></div>
-        <div><span>Active Roster</span><span id="wd-members">10 Members</span></div>
-        <div><span>Focus</span><span id="wd-focus">Autonomy & ROS</span></div>
+        <div><span>Team Size</span><span id="wd-members">12 Members</span></div>
       </div>
-      <div>
-        <a id="wd-cta" className="btn p" href="#/software">Open Software roster ↗</a>
-      </div>
+      <a id="wd-cta" className="btn p" href="#/software">Open Software team ↗</a>
     </div>
   </div>
 </div>

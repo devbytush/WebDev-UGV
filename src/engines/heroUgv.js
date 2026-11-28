@@ -1,23 +1,5 @@
-/* eslint-disable */
 import THREE from '../lib/threeLegacy';
 import '../styles/ugv.css';
-
-/*
- * Hero — "The autonomy stack, for real": an inspectable reference architecture of a standard ROS-style UGV.
- *
- *   6 layers (Sense → Perceive → Localize → Map → Plan → Control) + a watchdog / LoRa e-stop tower.
- *   14 modules, 20 topics. Every block is clickable: the inspector shows what it does, what it publishes,
- *   what it listens to, its health and a live signal. Packets flow along the real topic graph.
- *
- *   Break things on purpose (INJECT FAULT, right side):
- *     LiDAR out   → limp mode (camera only, 35 % speed)        Camera blind → low obstacles become invisible → bumper hit
- *     GPS drop    → dead-reckoning, pose uncertainty grows     IMU noise / wheel slip → it grows faster
- *     LiDAR + camera out → safe stop.   Drive into the GPS-denied canopy (hatched) to watch the EKF at work.
- *
- *   Tools (left): SELECT inspect · GOAL click a map layer to send it there · ROCK place / remove an unseen obstacle.
- *   Keys: 1–6 select layer · Space e-stop · Esc close · arrows nudge the camera.
- *   The architecture (names, topics, rates) is a typical reference — edit LAYERS / NODES / EDGES to match your build.
- */
 export default function heroUgv() {
   if (window.__eng_heroUgv) return;
   window.__eng_heroUgv = 1;
@@ -134,7 +116,6 @@ function simStep(dt,t){
  bumpCheck();sensors();if(flash>0)flash-=dt}
 /*SIM-END*/
 
-/* ================= reference architecture (typical ROS-style UGV — edit to match your build) ================= */
 const LAYERS=[
  {n:'Sense',d:'Sensors turn the world into raw data.'},
  {n:'Perceive',d:'Raw data becomes objects: what is an obstacle, and where.'},
@@ -346,11 +327,11 @@ const insEsc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;
 function renderInsp(){
  if(!sel){insp.classList.remove('on');insp.innerHTML='';return}
  insp.classList.add('on');
- if(sel.type==='layer'){const l=layers[sel.i];insp.innerHTML='<button class="i-x" aria-label="Close">×</button><div class="i-h"><b>'+insEsc(l.n)+'</b><em class="badge">LAYER '+(sel.i+1)+'</em></div><p class="i-d">'+insEsc(l.d)+'</p><div class="i-nodes">'+l.nodes.map(n=>'<button type="button" data-n="'+n.id+'">'+insEsc(n.n)+'</button>').join('')+'</div><small class="i-foot">Click a block to inspect it. Reference architecture — edit NODES in heroUgv.js.</small>'}
+ if(sel.type==='layer'){const l=layers[sel.i];insp.innerHTML='<button class="i-x" aria-label="Close">×</button><div class="i-h"><b>'+insEsc(l.n)+'</b><em class="badge">LAYER '+(sel.i+1)+'</em></div><p class="i-d">'+insEsc(l.d)+'</p><div class="i-nodes">'+l.nodes.map(n=>'<button type="button" data-n="'+n.id+'">'+insEsc(n.n)+'</button>').join('')+'</div>'}
  else{const n=NBY[sel.id],ins=[...new Set(EDGES.filter(e=>e.b===n).map(e=>e.topic))],outs=EDGES.filter(e=>e.a===n).map(e=>e.b.n);
   insp.innerHTML='<button class="i-x" aria-label="Close">×</button><div class="i-h"><b>'+insEsc(n.n)+'</b><em class="badge" data-b></em></div><p class="i-d">'+insEsc(n.d)+'</p>'+
    '<div class="i-row"><span>Publishes</span><b data-hz>'+insEsc(n.pub)+' · '+n.hz+' Hz</b></div><div class="i-row"><span>Listens to</span><b>'+(ins.length?insEsc(ins.join(', ')):'— (source)')+'</b></div><div class="i-row"><span>Feeds</span><b>'+insEsc(outs.join(', ')||'—')+'</b></div>'+
-   '<div class="i-live" data-live></div><canvas class="i-spark" width="220" height="34"></canvas><small class="i-foot">Reference architecture — typical names and rates. Edit NODES in heroUgv.js to match your build.</small>'}
+   '<div class="i-live" data-live></div><canvas class="i-spark" width="220" height="34"></canvas>'}
  insp.querySelector('.i-x').onclick=()=>select(null);insp.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>select({type:'node',id:b.dataset.n}));updateInsp()}
 function updateInsp(){if(!sel||sel.type!=='node')return;const n=NBY[sel.id],s=nstat(n.id),b=insp.querySelector('[data-b]'),lv=insp.querySelector('[data-live]'),hz=insp.querySelector('[data-hz]'),sp=insp.querySelector('.i-spark');if(!b)return;
  b.textContent=SN[s];b.className='badge s'+s;hz.textContent=n.pub+' · '+(s===2&&n.id!=='wd'&&n.id!=='mot'?0:n.hz)+' Hz';

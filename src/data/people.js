@@ -9,5 +9,5 @@ export const DEPTS = {
   software: { name: 'Software', desc: 'ROS, perception, planning and simulation.', idx: '01', focus: 'ROS 2 · SLAM · CV', heads: headsOf(/^Software/), members: DEPARTMENTS.Software },
   mechanical: { name: 'Mechanical', desc: 'Chassis, drivetrain and weatherproofing.', idx: '02', focus: 'CAD · FEA · Drivetrain', heads: headsOf(/^Mechanical/), members: DEPARTMENTS.Mechanical },
   electrical: { name: 'Electrical', desc: 'Power, sensors and the safety systems.', idx: '03', focus: 'PCB · BMS · LoRa E-Stop', heads: headsOf(/^Electrical/), members: DEPARTMENTS.Electrical },
-  research: { name: 'Research', desc: 'Next-generation autonomy and publications.', idx: '04', focus: 'Control · Simulink · AI', heads: headsOf(/^R&D/), members: DEPARTMENTS['Research and Outreach'] },
+  research: { name: 'Research', desc: 'Autonomy research and publications.', idx: '04', focus: 'Control · Simulink · Perception', heads: headsOf(/^R&D/), members: DEPARTMENTS['Research and Outreach'] },
 };

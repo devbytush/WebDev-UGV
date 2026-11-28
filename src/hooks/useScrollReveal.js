@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 
-const TARGETS = '.page-head,.about-copy,.ach-stat,.ach-wrap,.rs-card,.sponsor-tile,.contact-panel,.blog-intro,.bl-tools,.wheel-stage,.vs,.sec>.mono';
+const TARGETS = '.page-head,.about-copy,.ach-stat,.ach-wrap,.rs-card,.sponsor-tile,.contact-panel,.bl-tools,.wheel-stage,.vs,.sec>.mono';
 
 // Fades sections up as they scroll into view. Elements are tagged by script, so with JS off
 // (or reduced motion) everything stays visible.

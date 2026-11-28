@@ -40,7 +40,7 @@ export default function Achievements() {
   return (
     <section id="achievements" className="site-page">
       <PageHead eyebrow="07 — Achievements" title={<>Ranks earned.<br />Lessons kept.</>}
-        intro="A running record of the positions UGV-DTU has taken across global competitions, hackathons and design challenges." />
+        intro="Competition results and awards earned by UGV-DTU." />
       <div className="ach-stats">
         <div className="ach-stat"><b>{stats.total}</b><span className="mono">Recognitions</span></div>
         <div className="ach-stat"><b>{pad(stats.global)}</b><span className="mono">Global ranks</span></div>

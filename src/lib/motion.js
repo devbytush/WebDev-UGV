@@ -16,6 +16,11 @@ export const cancelGlide=()=>{
  glideCancelInput=undefined;
  glideState.on=false;
 };
+export function scrollToTop(){
+ cancelGlide();
+ if(lenisInstance)lenisInstance.scrollTo(0,{immediate:true,force:true});
+ else scrollTo({top:0,behavior:'instant'});
+}
 export function glide(el,off){
  const y0=lenisInstance?lenisInstance.scroll:scrollY,max=document.documentElement.scrollHeight-innerHeight;
  const y1=Math.max(0,Math.min(max,typeof el==='number'?el:el.getBoundingClientRect().top+y0-(off==null?(el.id==='show'?84:76):off)));

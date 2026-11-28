@@ -4,8 +4,17 @@ import { glide } from '../lib/motion';
 export default function nav() {
   if (window.__eng_nav) return;
   window.__eng_nav = 1;
-document.getElementById('mobileMenu').addEventListener('click',()=>document.querySelector('nav .l').classList.toggle('open'));
-document.querySelectorAll('nav .l a').forEach(a=>a.addEventListener('click',()=>document.querySelector('nav .l').classList.remove('open')));
+const mobileMenu=document.getElementById('mobileMenu'),primaryNav=document.querySelector('nav .l');
+mobileMenu.addEventListener('click',()=>{
+ const open=primaryNav.classList.toggle('open');
+ mobileMenu.setAttribute('aria-expanded',String(open));
+ mobileMenu.setAttribute('aria-label',open?'Close navigation':'Open navigation');
+});
+document.querySelectorAll('nav .l a').forEach(a=>a.addEventListener('click',()=>{
+ primaryNav.classList.remove('open');
+ mobileMenu.setAttribute('aria-expanded','false');
+ mobileMenu.setAttribute('aria-label','Open navigation');
+}));
 document.querySelectorAll('nav .brand,.sf-brand').forEach(el=>el.addEventListener('click',e=>{e.preventDefault();
  const inMode=['t','b','pg'].some(c=>document.body.classList.contains(c));
  if(inMode){location.hash='#/'}
