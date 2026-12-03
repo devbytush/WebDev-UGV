@@ -282,7 +282,7 @@ let pos=2.4,target=0,sel=-1,raf=0,drag=null,suppress=false,started=false,lock=0;
 const mod=k=>((k%N)+N)%N;
 const near=i=>{let d=mod(i-mod(Math.round(target)));if(d>N/2)d-=N;return d};
 function fill(i){const b=BOTS[i];info.innerHTML=String(i+1).padStart(2,'0')+' / '+String(N).padStart(2,'0');
- side.innerHTML=`<div class="rs-photo"><img class="rs-image" src="${b.image}" alt="${b.n}" loading="lazy" decoding="async"></div><div class="rs-body"><h3>${b.n}</h3><div class="specs">${specRows(b.s.slice(0,3))}</div><a class="btn p" href="#/bot/${i+1}">Open ${b.n} profile ↗</a></div>`;
+ side.innerHTML=`<div class="rs-photo"><img class="rs-bg" src="${b.image}" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="rs-image" src="${b.image}" alt="${b.n}" loading="lazy" decoding="async"></div><div class="rs-body"><h3>${b.n}</h3><div class="specs">${specRows(b.s.slice(0,3))}</div><a class="btn p" href="#/bot/${i+1}">Open ${b.n} profile ↗</a></div>`;
 }
 function render(){
  rows.forEach((el,i)=>{const a=wrap((pos-i)*STEP);

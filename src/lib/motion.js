@@ -23,7 +23,7 @@ export function scrollToTop(){
 }
 export function glide(el,off){
  const y0=lenisInstance?lenisInstance.scroll:scrollY,max=document.documentElement.scrollHeight-innerHeight;
- const y1=Math.max(0,Math.min(max,typeof el==='number'?el:el.getBoundingClientRect().top+y0-(off==null?(el.id==='show'?84:76):off)));
+ const y1=Math.max(0,Math.min(max,typeof el==='number'?el:el.getBoundingClientRect().top+y0-(off==null?(el.id==='show'?84:(['about','fleet','achievements','papers','sponsors'].includes(el.id)?0:76)):off)));
  cancelGlide();
  if(CALM||Math.abs(y1-y0)<3){if(lenisInstance)lenisInstance.scrollTo(y1,{immediate:true});else scrollTo({top:y1,behavior:'instant'});return}
  const dur=Math.min(1500,Math.max(650,420+Math.abs(y1-y0)*.28)),t0=performance.now(),ev=['wheel','touchstart','keydown','pointerdown'];

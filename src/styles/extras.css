@@ -82,6 +82,18 @@ html[data-theme="light"] .hero-stats{background:linear-gradient(145deg,rgba(255,
  .brand-word b{font-size:clamp(25px,9vw,32px)}
 }
 @media(prefers-reduced-motion:reduce){.hero-bubble::before{transition:none;opacity:1;transform:none}}
+@media(min-width:1000px){
+ .hero{min-height:100vh;min-height:100svh;align-content:center;padding:clamp(78px,9.5vh,104px) calc(var(--px) + 46%) clamp(44px,5.5vh,68px) var(--px);gap:clamp(14px,2.2vh,22px)}
+ .hero-bubble{gap:clamp(12px,min(1.7vw,2.1vh),20px);padding:clamp(24px,min(2.8vw,3.8vh),42px)}
+ .brand-word b{font-size:clamp(42px,min(5.4vw,8.2vh),88px)}
+ .hero-logo{width:clamp(74px,min(8vw,12.5vh),128px)}
+ .hero h1{font-size:clamp(32px,min(3.6vw,5.6vh),54px)}
+ .hero p{font-size:clamp(15px,min(1.45vw,2.35vh),18.5px);line-height:1.55}
+ html .hero-stats{margin-top:0;gap:clamp(28px,7vw,80px);padding:clamp(16px,2.2vh,22px) clamp(22px,3vw,34px)}
+ .hero-stats b{font-size:clamp(30px,min(3.4vw,4.8vh),44px)}
+ .hero-ugv{top:clamp(92px,12vh,124px);bottom:clamp(44px,6.5vh,72px)}
+ .scrollcue{bottom:clamp(10px,1.8vh,22px);height:clamp(22px,3.4vh,36px)}
+}
 
 /* ============ readable text plates: copy never sits directly on the 3D scene ============ */
 .about-copy,.page-head,.sec h2.t{position:relative;border:1px solid var(--b2);border-radius:26px;
@@ -97,8 +109,35 @@ html[data-theme="light"] .about-copy,html[data-theme="light"] .page-head,html[da
  background:linear-gradient(145deg,rgba(255,255,255,.86),rgba(255,255,255,.68));
  box-shadow:var(--rim),0 24px 48px -28px rgba(24,36,60,.30)}
 html[data-theme="light"] .page-head h1,html[data-theme="light"] .about-copy p{text-shadow:none}
-.about-overview>.page-head{position:static;width:auto;max-width:none;margin:0;padding:0;border:0;border-radius:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+.about-overview>.page-head,html[data-theme="light"] .about-overview>.page-head{position:static;width:auto;max-width:none;margin:0;padding:0;border:0;border-radius:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
 .about-overview>.page-head h1{margin:0 0 12px}
+html[data-theme="light"] body .hero,html[data-theme="light"] .sec,html[data-theme="light"] .site-page{background:none;border-top-color:transparent}
+@media(min-width:901px){
+ #about.about-section{min-height:100vh;min-height:100svh;display:grid;align-content:center;padding:clamp(80px,9.5vh,104px) var(--px) clamp(36px,5vh,64px)}
+ #about.about-section .about-copy{width:100%;max-width:1120px;margin:0 auto clamp(16px,2.6vh,28px);padding:clamp(22px,3vh,34px) clamp(26px,3.2vw,42px);gap:clamp(10px,1.5vh,16px)}
+ #about.about-section .about-overview>.page-head h1{font-size:clamp(30px,min(4vw,5.2vh),44px);margin:0 0 clamp(4px,.8vh,10px)}
+ #about.about-section .about-copy p{font-size:clamp(14.5px,min(1.4vw,2.2vh),16.5px);line-height:1.6}
+ #about.about-section .page-grid{width:100%;max-width:1120px;margin:0 auto;gap:clamp(14px,2vw,22px)}
+ #about.about-section .info-tile{padding:clamp(18px,2.6vh,28px)}
+ #about.about-section .info-tile .num{font-size:clamp(34px,min(3.8vw,5.2vh),48px)}
+ #about.about-section .info-tile h3{margin:clamp(10px,1.4vh,16px) 0 8px;font-size:clamp(18px,1.8vw,22px)}
+ #about.about-section .info-tile p{font-size:clamp(13.5px,min(1.25vw,1.95vh),15px);line-height:1.5}
+ #about.about-section .page-cta{margin:clamp(16px,2.6vh,28px) auto 0;padding:12px 22px}
+}
+@media(min-width:861px){
+ #fleet{min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr);align-content:center;padding:clamp(74px,8.8vh,96px) var(--px) clamp(22px,3vh,44px)}
+ #fleet .roller{width:100%}
+ #fleet h2.t{font-size:clamp(26px,min(3.4vw,4.6vh),42px);padding:clamp(8px,1.2vh,12px) clamp(18px,2.6vw,32px);margin:clamp(8px,1.2vh,14px) auto clamp(16px,2.8vh,32px)}
+ #fleet .drum{height:clamp(230px,36vh,300px)}
+ #fleet .rs-photo{height:clamp(145px,min(20vw,25vh),235px)}
+ #fleet .rs-body{padding:clamp(14px,2.2vh,24px) clamp(18px,2.4vw,26px);gap:clamp(6px,1.1vh,12px)}
+ #fleet .rs-body h3{font-size:clamp(24px,min(2.6vw,4vh),34px)}
+ #fleet .rs-body .specs div{padding:clamp(6px,1vh,10px) 0;font-size:clamp(12.5px,1.2vw,13.5px)}
+ #fleet .rs-body .btn{margin-top:clamp(2px,.6vh,6px);padding:10px 18px}
+}
+@media(min-width:761px){
+ #achievements,#papers,#sponsors{padding-top:clamp(80px,7.5vh,92px)}
+}
 /* on inner pages the 3D scene sits further back */
 body.pg #bg{filter:blur(6px) saturate(.6) brightness(.7);opacity:.6}
 html[data-theme="light"] body.pg #bg{filter:blur(6px) saturate(.55) brightness(1.05);opacity:.5}

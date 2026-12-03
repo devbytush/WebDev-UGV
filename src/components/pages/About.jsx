@@ -1,6 +1,6 @@
 export default function About() {
   return (
-    <section id="about" className="site-page">
+    <section id="about" className="site-page about-section">
       <div className="about-copy about-overview">
         <div className="page-head">
           <h1>About us</h1>

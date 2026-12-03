@@ -62,8 +62,8 @@ export default function Footer() {
 
         <p className="sf-credit">
           WebDev by{" "}
-          <span>Tushar</span> / <span>Preet Bisla</span> /{" "}
-          <span>Himanshu Baghel</span>
+          <span>Tushar</span> / <span>Preet</span> /{" "}
+          <span>Himanshu B.</span>
         </p>
       </div>
     </footer>
