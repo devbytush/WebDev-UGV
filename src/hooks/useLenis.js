@@ -73,10 +73,12 @@ function getMagneticTarget(lenis, y, dir) {
 
 export default function useLenis() {
   useEffect(() => {
-    const smoothEase = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+    const smoothEase = (t) => -(Math.cos(Math.PI * t) - 1) / 2;
     const lenis = new Lenis({
       autoRaf: true,
       anchors: false,
+      lerp: 0.08,
+      wheelMultiplier: 0.95,
       respectReducedMotion: true,
     });
     setLenisInstance(lenis);
@@ -84,8 +86,8 @@ export default function useLenis() {
     const snap = new Snap(lenis, {
       type: 'proximity',
       distanceThreshold: '10%',
-      debounce: 160,
-      duration: 0.65,
+      debounce: 280,
+      duration: 0.85,
       easing: smoothEase,
     });
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -123,27 +125,35 @@ export default function useLenis() {
 
     let magneticTimer;
     let lastDir = 0;
-    const onVirtualScroll = (event) => {
-      if (reducedMotion.matches || glideState.on) return;
-      if (event.event?.type === 'touchmove') return;
-      if (window.innerWidth <= 900) return;
-      if (['pg', 't', 'b'].some((cls) => document.body.classList.contains(cls))) return;
-      if (event.deltaY) lastDir = Math.sign(event.deltaY);
+    const scheduleSnap = (delay) => {
       clearTimeout(magneticTimer);
       magneticTimer = setTimeout(() => {
         if (reducedMotion.matches || glideState.on) return;
         const currentY = lenis.targetScroll ?? lenis.scroll;
+        // Wait for fast wheel/trackpad coasting to calm down before gliding to a section
+        if (Math.abs(currentY - lenis.scroll) > 12) {
+          scheduleSnap(100);
+          return;
+        }
         const target = getMagneticTarget(lenis, currentY, lastDir);
         if (target !== null && Math.abs(target - lenis.scroll) > 2) {
           const dist = Math.abs(target - lenis.scroll);
-          const duration = Math.min(0.85, Math.max(0.45, 0.38 + dist * 0.001));
+          const duration = Math.min(1.0, Math.max(0.6, 0.52 + dist * 0.0012));
           lenis.scrollTo(target, {
             duration,
             easing: smoothEase,
             userData: { initiator: 'snap' },
           });
         }
-      }, 160);
+      }, delay);
+    };
+    const onVirtualScroll = (event) => {
+      if (reducedMotion.matches || glideState.on) return;
+      if (event.event?.type === 'touchmove') return;
+      if (window.innerWidth <= 900) return;
+      if (['pg', 't', 'b'].some((cls) => document.body.classList.contains(cls))) return;
+      if (event.deltaY) lastDir = Math.sign(event.deltaY);
+      scheduleSnap(280);
     };
     lenis.on('virtual-scroll', onVirtualScroll);
 
