@@ -15,8 +15,8 @@
 .hero-ugv .ugv-tag.on{border-radius:16px}
 .hero-ugv .ugv-tag.on em{display:block}
 .ugv-lead{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-.ugv-lead line{stroke:var(--acc,#c6cbd2);stroke-width:1;stroke-dasharray:3 3}
-.ugv-lead circle{fill:var(--acc,#c6cbd2)}
+.ugv-lead line{stroke:var(--acc,#34d399);stroke-width:1;stroke-dasharray:3 3}
+.ugv-lead circle{fill:var(--acc,#34d399)}
 
 /* telemetry readout */
 .ugv-hud{position:absolute;top:22px;left:4px;display:grid;gap:2px;min-width:132px;pointer-events:none;font-size:9.5px;letter-spacing:.1em;transition:opacity .6s}
@@ -24,40 +24,24 @@
 .ugv-hud span{color:var(--t3)}
 .ugv-hud b{font-weight:500;color:var(--t1);font-variant-numeric:tabular-nums}
 .ugv-hud .h-t{padding-bottom:3px;margin-bottom:2px;border-bottom:1px solid var(--b2)}
-.ugv-hud .h-t b{color:var(--acc,#c6cbd2)}
-.ugv-hud [data-s="a"]{color:var(--acc,#c6cbd2)}
+.ugv-hud .h-t b{color:var(--acc,#34d399)}
+.ugv-hud [data-s="a"]{color:var(--acc,#34d399)}
 .ugv-hud [data-s="m"]{color:#f59e0b}
 .ugv-hud [data-s="x"]{color:#ef4444}
 .hero-ugv .ugv-hint{max-width:62%}
 @media(max-width:520px){.ugv-hud{display:none}}
 @media(prefers-reduced-motion:reduce){.hero-ugv .ugv-tag i,.hero-ugv .ugv-ctl button.danger.on{animation:none}}
 
-/* ===== Autonomy stack PRO: tools, fault tray, inspector, event log ===== */
-.hero-ugv .ugv-tools,.hero-ugv .ugv-faults{position:absolute;display:flex;flex-direction:column;gap:6px;z-index:3}
-.hero-ugv .ugv-tools{left:4px;top:50%;transform:translateY(-30%)}
-.hero-ugv .ugv-faults{right:4px;top:50%;transform:translateY(-48%);align-items:flex-end}
-.hero-ugv .ugv-faults b{font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--t3);margin:0 4px 2px 0}
-.hero-ugv .ugv-tools button,.hero-ugv .ugv-faults button,.hero-ugv .i-nodes button{font:600 9.5px/1 var(--mono,ui-monospace,monospace);letter-spacing:.12em;text-transform:uppercase;padding:7px 11px;border-radius:999px;border:1px solid var(--b2,rgba(255,255,255,.14));background:var(--over,rgba(15,17,21,.55));color:var(--t2,#a8b0c2);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);cursor:pointer;transition:background .2s,color .2s,box-shadow .2s,border-color .2s}
-.hero-ugv .ugv-tools button:hover,.hero-ugv .ugv-faults button:hover,.hero-ugv .i-nodes button:hover{color:var(--t1);border-color:var(--acc,#c6cbd2)}
-.hero-ugv .ugv-tools button.on{background:var(--acc,#c6cbd2);color:#111319;border-color:transparent}
-.hero-ugv .ugv-faults button.on{background:#ef4444;color:#fff;border-color:transparent;box-shadow:0 0 14px rgba(239,68,68,.5)}
-.hero-ugv .ugv-hud{max-width:210px}
-.ugv-hud .h-log{display:block;margin-top:5px;padding-top:4px;border-top:1px solid var(--b2);font-size:8.5px;letter-spacing:.06em;line-height:1.5}
-.ugv-hud .h-log div{white-space:nowrap;color:var(--t3)}
-.ugv-hud .h-log .ok{color:var(--acc,#c6cbd2)}.ugv-hud .h-log .m{color:#f59e0b}.ugv-hud .h-log .x{color:#ef4444}
-.hero-ugv .ugv-insp{position:absolute;left:4px;bottom:72px;width:min(256px,calc(100% - 8px));display:none;padding:12px 13px;border-radius:14px;border:1px solid var(--b2,rgba(255,255,255,.14));background:var(--over,rgba(15,17,21,.78));-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);color:var(--t1);z-index:4;font:400 11px/1.45 var(--sans,system-ui,sans-serif);box-shadow:0 10px 40px rgba(0,0,0,.25)}
-.hero-ugv .ugv-insp.on{display:block}
-.ugv-insp .i-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;padding-right:18px}
-.ugv-insp .i-h b{font-size:13px;font-weight:600}
-.ugv-insp .badge{font:600 8.5px/1 var(--mono,ui-monospace,monospace);letter-spacing:.14em;padding:3px 7px;border-radius:99px;border:1px solid currentColor;font-style:normal;color:var(--acc,#c6cbd2);white-space:nowrap}
-.ugv-insp .badge.s1{color:#f59e0b}.ugv-insp .badge.s2{color:#ef4444}
-.ugv-insp .i-d{margin:0 0 8px;color:var(--t2)}
-.ugv-insp .i-row{display:flex;justify-content:space-between;gap:10px;padding:3px 0;border-top:1px solid var(--b2,rgba(255,255,255,.1))}
-.ugv-insp .i-row span{color:var(--t3);font:500 9px/1.6 var(--mono,ui-monospace,monospace);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
-.ugv-insp .i-row b{font:500 10.5px/1.5 var(--mono,ui-monospace,monospace);text-align:right;font-weight:500}
-.ugv-insp .i-live{margin:4px 0 2px}
-.ugv-insp .i-spark{width:100%;height:34px;display:block;margin-top:6px}
-.ugv-insp .i-foot{display:block;margin-top:7px;color:var(--t3);font-size:9px;line-height:1.4}
-.ugv-insp .i-x{position:absolute;right:9px;top:8px;border:0;background:none;color:var(--t2);font-size:17px;line-height:1;cursor:pointer}
-.ugv-insp .i-nodes{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
-@media(max-width:620px){.hero-ugv .ugv-tools,.hero-ugv .ugv-faults{transform:none;top:auto;bottom:112px}.hero-ugv .ugv-tools{flex-direction:row;left:4px}.hero-ugv .ugv-faults{display:none}.hero-ugv .ugv-insp{bottom:104px}}
+/* ===== Particle logo: corner brackets (viewfinder look) ===== */
+.hero-ugv .ugv-corner{position:absolute;width:16px;height:16px;border:0 solid var(--acc,#34d399);opacity:.55;pointer-events:none}
+.hero-ugv .ugv-corner.tl{left:2px;top:2px;border-left-width:1.5px;border-top-width:1.5px}
+.hero-ugv .ugv-corner.tr{right:2px;top:2px;border-right-width:1.5px;border-top-width:1.5px}
+.hero-ugv .ugv-corner.bl{left:2px;bottom:2px;border-left-width:1.5px;border-bottom-width:1.5px}
+.hero-ugv .ugv-corner.br{right:2px;bottom:2px;border-right-width:1.5px;border-bottom-width:1.5px}
+
+
+/* ===== silver / gunmetal UI (neutral, works in dark + light) ===== */
+.hero-ugv .ugv-hud .h-t b{color:var(--t1,#e8ecef)}
+.hero-ugv .ugv-corner{border-color:var(--t3,#9aa3ab);opacity:.7}
+.hero-ugv .ugv-ctl button.on{background:linear-gradient(180deg,#f1f4f7,#aab3bc);color:#0b0e11;border-color:transparent;box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 4px 14px rgba(170,180,195,.22)}
+:root[data-theme="light"] .hero-ugv .ugv-ctl button.on{background:linear-gradient(180deg,#3c444d,#14181d);color:#f2f5f8;box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 4px 14px rgba(20,24,29,.28)}
