@@ -35,7 +35,7 @@ export default function ContactForm() {
           <button className="btn p" type="submit">Send message <span aria-hidden="true">↗</span></button>
           <p className="contact-form-note" role="status" aria-live="polite">
             {submitted
-              ? "Thanks — message delivery will be enabled soon."
+              ? "Thanks - message delivery will be enabled soon."
               : "Message sending is not connected yet."}
           </p>
         </div>

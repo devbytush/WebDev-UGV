@@ -3,7 +3,7 @@ import { ACH, tier } from '../../data/achievements';
 export default function Achievements() {
   return (
     <section id="achievements" className="site-page">
-<div className="page-head"><div className="mono">04 — Achievements</div><h1>Key Achievements</h1><p>A running record of the positions UGV-DTU has taken across global competitions, hackathons and design challenges.</p></div>
+<div className="page-head"><div className="mono">04 - Achievements</div><h1>Key Achievements</h1><p>A running record of the positions UGV-DTU has taken across global competitions, hackathons and design challenges.</p></div>
       <div className="ach-stats">
         <div className="ach-stat"><b>{ACH.length}</b><span className="mono">Recognitions</span></div>
         <div className="ach-stat"><b>{String(ACH.filter((a) => tier(a[1]) === 'g').length).padStart(2, '0')}</b><span className="mono">Global ranks</span></div>

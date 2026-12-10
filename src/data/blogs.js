@@ -1,7 +1,6 @@
 import blogIndex from './blogIndex';
 import avniCover from '../assets/projects/avni_1.jpeg';
 
-// read time and cover image are derived from each post's markdown file
 const META = {
   "ros2-autonomy-stack": {
     "read": 4,

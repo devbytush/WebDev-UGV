@@ -5,7 +5,7 @@ import { SPONSORS } from "../../data/sponsors";
 export default function Sponsors() {
   return (
     <section id="sponsors" className="site-page">
-      <PageHead eyebrow="09 — Partners" title={<>Backed by belief.<br />Built together.</>}
+      <PageHead eyebrow="09 - Partners" title={<>Backed by belief.<br />Built together.</>}
         intro="Our partners support the design, testing and operation of UGV-DTU vehicles." />
       <div className="sponsor-grid">
         {SPONSORS.map((s, i) => (

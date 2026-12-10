@@ -26,7 +26,7 @@ export default function useTheme() {
   const toggle = useCallback((event) => {
     const next = !read();
     const commit = () => {
-      try { localStorage.setItem(KEY, next ? 'light' : 'dark'); } catch (err) { /* storage blocked */ }
+      try { localStorage.setItem(KEY, next ? 'light' : 'dark'); } catch (err) {  }
       apply(next);
       setLight(next);
     };

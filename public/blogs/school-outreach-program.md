@@ -4,7 +4,7 @@
 
 As part of its outreach and mentoring initiatives, **Team UGV-DTU** conducted a school visit program aimed at introducing students to the fundamentals of robotics and technology. The program was organized at **GGSSS (Government Girls Senior Secondary School), Siraspur**, with the objective of creating awareness, building curiosity, and providing hands-on exposure to essential concepts in robotics and computing.
 
-The sessions focused on two core areas—**Mechatronics** and **Programming**—and were designed to be interactive, engaging, and accessible to school students. Over the course of **three days**, the team worked closely with students from **Classes 9 and 10**, ensuring a balanced combination of conceptual understanding, practical exposure, and meaningful discussions.
+The sessions focused on two core areas-**Mechatronics** and **Programming**-and were designed to be interactive, engaging, and accessible to school students. Over the course of **three days**, the team worked closely with students from **Classes 9 and 10**, ensuring a balanced combination of conceptual understanding, practical exposure, and meaningful discussions.
 
 ---
 
@@ -42,7 +42,7 @@ Practical **Scratch programming** sessions were conducted using the **Prime Book
 
 ## Day 3 Activities
 
-The final day involved the **full team**—**Vedant, Yuvraj, Apeksha, Navya, Daksh, Bhuvi, Lakshay, and Darshan**. The team assisted students in completing their **handbooks** and conducted dedicated sessions on **gender sensitisation** and **cyber crime awareness**.
+The final day involved the **full team**-**Vedant, Yuvraj, Apeksha, Navya, Daksh, Bhuvi, Lakshay, and Darshan**. The team assisted students in completing their **handbooks** and conducted dedicated sessions on **gender sensitisation** and **cyber crime awareness**.
 
 These sessions aimed to complement technical learning with essential life skills, digital safety knowledge, and social awareness.
 

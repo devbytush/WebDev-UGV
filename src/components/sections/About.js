@@ -10,7 +10,7 @@ const TILES = [
 export default function About() {
   return (
     <section id="about" className="site-page">
-      <PageHead eyebrow="01 — About us" title={<>Built in India.<br />For Indian roads.</>}
+      <PageHead eyebrow="01 - About us" title={<>Built in India.<br />For Indian roads.</>}
         intro="An undergraduate team at Delhi Technological University building autonomous ground vehicles end to end." />
       <div className="about-copy">
         <p>UGV-DTU is an undergraduate engineering team at Delhi Technological University. We design and build autonomous ground vehicles for Indian road conditions.</p>

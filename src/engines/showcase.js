@@ -73,12 +73,12 @@ function setP(i){cur=i;const p=PR[i];document.getElementById('lab').textContent=
 let lt=0,ee=0,le=-1,held=0,visible=false,raf=0;
 function loop(t){if(!visible){raf=0;return}const dt=Math.min(.05,Math.max(.001,(t-lt)/1000||.016));lt=t;
 const r=sh.getBoundingClientRect();const p=cl((84-r.top)/(r.height-stk.offsetHeight),0,.9999);
-// while the page is being flown past by a nav link / skip button, hold still; then snap (no catch-up spin)
+
 if(glideState.on){if(!held)targetP=pp;held=1}else{targetP=p;held=0}pp+=(targetP-pp)*(CALM?1:1-Math.exp(-dt*14));const i=Math.floor(pp*3),l=pp*3-i;if(i!==cur)setP(i);
-// the stage only fades/rises in once the landing screen has been scrolled past
+
 const rvl=CALM?1:cl((innerHeight*.9-r.top)/(innerHeight*.45),0,1);ee+=(rvl-ee)*(CALM?1:1-Math.exp(-dt*10));if(Math.abs(rvl-ee)<.0008)ee=rvl;
 const e=sst(ee);if(e!==le){le=e;if(e>=1){stk.style.opacity='';stk.style.transform=''}else{stk.style.opacity=e.toFixed(3);stk.style.transform=`translate3d(0,${((1-e)*44).toFixed(1)}px,0) scale(${(.97+.03*e).toFixed(4)})`}}
-// first and last project hold full strength at the ends of the runway; only the hand-offs fade
+
 const o=sst(cl(Math.min(i===0?1:l/.22,i===2?1:(1-l)/.22),0,1));pn.style.opacity=o;MD[i].scale.setScalar(Math.max(.001,o));pn.style.transform=`translateY(calc(-50% + ${(1-o)*26}px))`;rb.forEach((b,j)=>b.style.setProperty('--f',(j<i?100:j===i?l*100:0)+'%'));
 MD[i].rotation.y=pp*Math.PI*5+t*.00012+yawOffset;MD[i].position.y=.06*Math.sin(t*.001);sweep.intensity=(i===0||i===1) ? .65 : 0;sweep.position.set(Math.cos(t*.0007)*2.4,2+Math.sin(t*.0008)*.35,Math.sin(t*.0007)*2.4);if(i===0||i===1){MD[i].rotation.x=.018*Math.sin(t*.0008);MD[i].rotation.z=.025*Math.sin(t*.0011)}else{MD[i].rotation.x=0;MD[i].rotation.z=0}if(r.bottom>0&&r.top<innerHeight)R.render(S,C);raf=requestAnimationFrame(loop)}
 const visibilityObserver=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible&&!raf)raf=requestAnimationFrame(loop)},{rootMargin:'100px 0px'});

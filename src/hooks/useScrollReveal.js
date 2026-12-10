@@ -2,8 +2,6 @@ import { useEffect } from 'react';
 
 const TARGETS = '.page-head,.about-copy,.ach-stat,.ach-wrap,.rs-card,.sponsor-tile,.contact-panel,.bl-tools,.wheel-stage,.vs,.sec>.mono';
 
-// Fades sections up as they scroll into view. Elements are tagged by script, so with JS off
-// (or reduced motion) everything stays visible.
 export default function useScrollReveal() {
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return undefined;

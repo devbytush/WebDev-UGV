@@ -12,12 +12,9 @@ import research from '../engines/research';
 import router from '../engines/router';
 import nav from '../engines/nav';
 
-// Starts the imperative canvas / interaction engines once the page markup is mounted.
-// Order matters: world flags the intro that brandIntro waits for, and the router runs last
-// because it reads the DOM the other engines fill in.
 export default function useSiteEngines() {
   useEffect(() => {
-    // each engine is isolated so one failure (e.g. no WebGL) cannot stop the rest
+
     const safely = (name, fn) => {
       try { fn(); } catch (err) { console.error(`[engine:${name}]`, err); }
     };

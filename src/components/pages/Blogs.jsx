@@ -16,7 +16,7 @@ function Card({ b, i, featured }) {
         <div className="bl-meta mono"><span>{b.date}</span><span>·</span><span>{b.read} min read</span></div>
         <h3>{b.title}</h3>
         <p>{b.excerpt}</p>
-        <span className="bl-go mono">Read story <i aria-hidden="true">→</i></span>
+        <span className="bl-go mono">Read article <i aria-hidden="true">→</i></span>
       </div>
     </a>
   );
@@ -34,11 +34,11 @@ export default function Blogs() {
 
   return (
     <section id="blogs" className="site-page">
-<div className="page-head"><div className="mono">Field notes</div><h1>Workshop stories</h1></div>
+<div className="page-head"><div className="mono">Journal</div><h1>Articles &amp; Updates</h1></div>
       <div className="bl-tools">
         <label className="bl-search">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>
-          <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search stories" aria-label="Search stories" />
+          <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search articles" aria-label="Search articles" />
         </label>
         <div className="bl-chips" role="group" aria-label="Filter by topic">
           {['All', ...CATEGORIES].map((c) => (
@@ -53,7 +53,7 @@ export default function Blogs() {
           {list.map((b, i) => <Card key={b.slug} b={b} i={BLOGS.indexOf(b)} featured={plain && i === 0} />)}
         </div>
       ) : (
-        <p className="bl-empty mono">No stories match “{q || cat}”. <button type="button" onClick={() => { setQ(''); setCat('All'); }}>Clear filters</button></p>
+        <p className="bl-empty mono">No articles match “{q || cat}”. <button type="button" onClick={() => { setQ(''); setCat('All'); }}>Clear filters</button></p>
       )}
     </section>
   );

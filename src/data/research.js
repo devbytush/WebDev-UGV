@@ -1,4 +1,4 @@
-// Published papers, carried over from the existing site.
+
 export const RS = [
   {
     "id": "agni",

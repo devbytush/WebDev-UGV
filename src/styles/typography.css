@@ -1,8 +1,4 @@
-/* Type system
-   Display  : Bricolage Grotesque, headlines, big numbers and the wordmark (has real character at large sizes)
-   Text/UI  : Hanken Grotesk, paragraphs, buttons, navigation (calm and very legible at small sizes)
-   Labels   : Hanken Grotesk semibold, small tracked caps. One family for text and labels, two in total.
-   No monospace anywhere. */
+
 :root{
   --display:'Bricolage Grotesque Variable','Bricolage Grotesque',system-ui,sans-serif;
   --sans:'Hanken Grotesk Variable','Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;
@@ -13,7 +9,6 @@ body{font-feature-settings:'ss01','kern';-webkit-font-smoothing:antialiased;text
 h1,h2,h3,h4{font-family:var(--display);font-optical-sizing:auto}
 .brand,.nav-brand,.brand *{font-family:var(--display)}
 
-/* display text: tighter tracking suited to Bricolage, plus the elements that set their own font */
 .hero h1,
 .panel h2,
 .sec h2.t,
@@ -55,15 +50,12 @@ h1,h2,h3,h4{font-family:var(--display);font-optical-sizing:auto}
 .info-tile .num,.achievement .num,.ach-stat b,.hero-stats b{font-variant-numeric:lining-nums tabular-nums;font-weight:600;letter-spacing:-.02em}
 .card h3,.rs-card h3,.bl-body h3{font-weight:600;letter-spacing:-.02em}
 
-/* small tracked labels */
 .mono{font-weight:650;letter-spacing:.1em}
 .specs span,.vmeta,.bl-meta,.bp-meta{font-family:var(--label)}
 
-/* hero prompt line */
 .type{font-family:var(--sans);font-size:15px;letter-spacing:-.005em}
 .type span:first-child{font-family:var(--label);font-weight:600;letter-spacing:.04em;font-size:14.5px}
 
-/* label / value rows (vehicle + showcase specs) */
 .specs div{display:flex;align-items:baseline;justify-content:space-between;gap:20px;padding:13px 0;font:400 14.5px/1.45 var(--sans);color:var(--t1)}
 .specs span{flex:none;font:650 11.5px var(--label);letter-spacing:.1em;text-transform:uppercase;color:var(--t3)}
 .specs b{font-weight:550;text-align:right;color:var(--t1)}
@@ -90,11 +82,9 @@ h1,h2,h3,h4{font-family:var(--display);font-optical-sizing:auto}
 @keyframes modelSpin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){#bot-hero canvas{transition:none}#bot-hero[data-model-state="loading"] .model-status::before{animation:none}}
 
-/* sub-pages: the footer always sits at the bottom of the screen, never mid-page */
 #root{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
 #root>footer{margin-top:auto}
 
-/* text selection: readable in both themes (the old light-mode rule inherited white text) */
 ::selection{background:rgba(var(--acc-rgb),.42);color:#fff}
 html[data-theme="light"] ::selection,html[data-theme="light"]::selection{background:rgba(var(--acc-rgb),.3);color:#14151a}
 html[data-theme="light"] #show .stick ::selection{background:rgba(var(--acc-rgb),.5);color:#fff}

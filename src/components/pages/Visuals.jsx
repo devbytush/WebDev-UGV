@@ -6,8 +6,6 @@ const N = VISUALS.length;
 const STEP_MS = 5600;
 const pad = (n) => String(n).padStart(2, '0');
 
-// Compact slideshow: one stage + a single scrolling thumbnail row. Autoplays only while it is
-// on screen and not hovered, and respects reduced motion.
 export default function Visuals() {
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);

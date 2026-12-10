@@ -1,10 +1,9 @@
 /* eslint-disable */
-// true while a programmatic scroll (nav link, route, skip button) is running, so scroll-driven
-// scenes can hold still instead of spinning through everything the page flies past
+
 export const glideState={on:false};
 export const cl=(v,a,b)=>Math.min(b,Math.max(a,v));
 export const CALM=matchMedia('(prefers-reduced-motion:reduce)').matches,sst=x=>x*x*(3-2*x);
-// eased anchor scrolling (replaces native smooth: capped duration, cancels on user input)
+
 let gRaf=0,glideCancelInput;
 let lenisInstance=null;
 export const setLenisInstance=(instance)=>{lenisInstance=instance};

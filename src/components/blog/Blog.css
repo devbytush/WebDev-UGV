@@ -1,4 +1,4 @@
-/* ---------- blog list ---------- */
+
 .bl-tools{display:flex;flex-wrap:wrap;gap:14px 18px;align-items:center;justify-content:space-between;max-width:1080px;margin:34px auto 12px}
 .bl-search{display:flex;align-items:center;gap:10px;flex:1 1 240px;max-width:340px;padding:0 16px;height:44px;border:1px solid var(--b2);border-radius:999px;background:rgba(255,255,255,.04);color:var(--t3);transition:border-color .3s,box-shadow .3s,background-color .3s}
 .bl-search:focus-within{border-color:var(--acc);box-shadow:0 0 0 4px rgba(var(--acc-rgb),.14);color:var(--t1)}
@@ -8,7 +8,8 @@
 .bl-chip{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px;border:1px solid var(--b2);border-radius:999px;background:transparent;color:var(--t2);font:500 12.5px var(--sans);cursor:pointer;transition:transform .35s var(--ease,ease),background-color .3s,border-color .3s,color .3s}
 .bl-chip span{font:500 10.5px var(--mono);opacity:.6}
 .bl-chip:hover{border-color:var(--b3);color:var(--t1);transform:translateY(-1px)}
-.bl-chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.bl-chip.on{background:var(--acc);border-color:var(--acc);color:#0a0a0c;font-weight:600}
+html[data-theme="light"] .bl-chip.on{color:#fff}
 .bl-chip.on span{opacity:.85}
 .bl-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;max-width:1080px;margin:18px auto 0}
 .bl-card{position:relative;display:flex;flex-direction:column;border:1px solid var(--b2);border-radius:18px;overflow:hidden;background:rgba(255,255,255,.035);color:inherit;text-decoration:none;animation:blIn .6s var(--ease,ease) backwards;animation-delay:calc(var(--i,0)*60ms);transition:transform .45s var(--ease,ease),border-color .3s,box-shadow .45s}
@@ -35,7 +36,6 @@
 @media(max-width:900px){.bl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.bl-grid{grid-template-columns:1fr}.bl-card.feat{flex-direction:column}.bl-card.feat .bl-cover{min-height:0;aspect-ratio:16/10}.bl-card.feat .bl-body{padding:22px}.bl-search{max-width:none}}
 
-/* ---------- blog article ---------- */
 .bp-progress{position:fixed;left:0;top:0;height:3px;width:100%;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,var(--acc),var(--acc2,#edf0f4));z-index:70;pointer-events:none}
 .bp-head{max-width:820px;margin:22px auto 0;text-align:left}
 .bp-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--t3)}
