@@ -5,10 +5,12 @@ import { setLenisInstance } from '../lib/motion';
 
 export default function useLenis() {
   useEffect(() => {
-    const smoothEase = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+    const smoothEase = (t) => -(Math.cos(Math.PI * t) - 1) / 2;
     const lenis = new Lenis({
       autoRaf: true,
       anchors: false,
+      lerp: 0.08,
+      wheelMultiplier: 0.95,
       respectReducedMotion: true,
     });
     setLenisInstance(lenis);
@@ -16,8 +18,8 @@ export default function useLenis() {
     const snap = new Snap(lenis, {
       type: 'proximity',
       distanceThreshold: '10%',
-      debounce: 160,
-      duration: 0.65,
+      debounce: 280,
+      duration: 0.85,
       easing: smoothEase,
     });
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
