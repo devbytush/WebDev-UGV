@@ -13,7 +13,7 @@ function Code({ children }) {
   const ref = useRef(null);
   const [done, setDone] = useState(false);
   const copy = async () => {
-    try { await navigator.clipboard.writeText(ref.current.textContent); setDone(true); setTimeout(() => setDone(false), 1500); } catch (e) { /* clipboard unavailable */ }
+    try { await navigator.clipboard.writeText(ref.current.textContent); setDone(true); setTimeout(() => setDone(false), 1500); } catch (e) {  }
   };
   return (
     <div className="bp-code"><button type="button" className="mono" onClick={copy}>{done ? 'Copied' : 'Copy'}</button><pre ref={ref}>{children}</pre></div>
@@ -83,7 +83,7 @@ function Article({ post, prev, next }) {
       await navigator.clipboard.writeText(url);
       setCopied(true);
       setTimeout(() => setCopied(false), 1800);
-    } catch (e) { /* share cancelled */ }
+    } catch (e) {}
   };
   const jump = (id) => (e) => { e.preventDefault(); const target=document.getElementById(id); if(target)glide(target); };
 

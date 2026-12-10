@@ -9,24 +9,24 @@ const still=matchMedia('(prefers-reduced-motion:reduce)').matches,AC='#c6cbd2',F
 const dot=(c,x,y,r,f)=>{c.fillStyle=f;c.beginPath();c.arc(x,y,r,0,7);c.fill()};
 let sd=7;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
 const scenes=[
- // SLAM: the scan radius reveals fixed points, so the map builds as you move
+
  (()=>{const P=Array.from({length:130},()=>({a:rnd()*6.283,k:.26+rnd()*.2,on:0}));
   return(c,w,h,t,p)=>{const x=p?p.x:w/2+Math.cos(t/900)*w*.3,y=p?p.y:h/2+Math.sin(t/700)*h*.3;
    P.forEach(q=>{const px=w/2+Math.cos(q.a)*w*q.k*1.7,py=h/2+Math.sin(q.a)*h*q.k*1.8;if(Math.hypot(px-x,py-y)<65)q.on=1;c.fillStyle=q.on?AC:DIM;c.fillRect(px-1.5,py-1.5,3,3)});
    c.strokeStyle=DIM;c.beginPath();c.arc(x,y,65,0,7);c.stroke();dot(c,x,y,4,'#fff')}})(),
- // EKF: three noisy sensors, fused by inverse variance
+
  (c,w,h,t,p)=>{const tx=p?p.x:w/2+Math.cos(t/1100)*w*.3,ty=p?p.y:h/2+Math.sin(t/800)*h*.28;
   const S=[9,16,5].map((s,i)=>[tx+Math.sin(t/130+i*2.1)*s*2.2,ty+Math.cos(t/110+i*3.3)*s*2.2,s]);
   let W=0,ex=0,ey=0;S.forEach(([x,y,s])=>{const k=1/(s*s);W+=k;ex+=x*k;ey+=y*k});ex/=W;ey/=W;
   S.forEach(([x,y])=>{c.strokeStyle=DIM;c.beginPath();c.moveTo(x,y);c.lineTo(ex,ey);c.stroke();dot(c,x,y,3,FG)});
   c.strokeStyle=AC;c.lineWidth=2;c.beginPath();c.arc(ex,ey,9,0,7);c.stroke();c.lineWidth=1},
- // Perception: lanes scroll, obstacles get boxed once in range
+
  (()=>{const O=[[.3,0,30,22],[.62,-.45,36,26],[.45,-.9,26,26]];
   return(c,w,h,t,p)=>{c.strokeStyle=DIM;c.setLineDash([10,12]);c.lineDashOffset=-(t/25)%22;[.2,.5,.8].forEach(f=>{c.beginPath();c.moveTo(w*f,0);c.lineTo(w*f,h);c.stroke()});c.setLineDash([]);
    O.forEach(([f,o,bw,bh])=>{const y=(((t/5000+o)%1.3)+1.3)%1.3*h-bh,x=w*f-bw/2;c.fillStyle=DIM;c.fillRect(x,y,bw,bh);
     if(y>h*.2&&y<h*.85){c.strokeStyle=AC;c.lineWidth=1.5;c.strokeRect(x-4,y-4,bw+8,bh+8);c.lineWidth=1}});
    const ex=p?p.x:w/2+Math.sin(t/1500)*w*.25;c.fillStyle='#fff';c.beginPath();c.moveTo(ex,h-24);c.lineTo(ex+9,h-6);c.lineTo(ex-9,h-6);c.fill()}})(),
- // Nav2: path bends around cost-map obstacles toward the goal
+
  (()=>{const B=[[.35,.35,16],[.5,.64,20],[.68,.38,15]];
   return(c,w,h,t,p)=>{const g=p||{x:w*.88,y:h/2+Math.sin(t/900)*h*.3},st=w/80;let x=w*.1,y=h/2;
    B.forEach(([f,q,r])=>dot(c,w*f,h*q,r,DIM));c.strokeStyle=AC;c.lineWidth=2;c.beginPath();c.moveTo(x,y);

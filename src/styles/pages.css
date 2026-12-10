@@ -1,7 +1,4 @@
-/* ===== v6: layout — wide where content is visual, compact where it is read =====
-   WIDE (use the canvas):    project stage, fleet roller, council grid, team rosters, sponsors, photo gallery
-   COMPACT (stay readable):  page heads, about text, teams wheel, achievements table, contact, blog, research, hero copy
-   Desktop-only overrides sit inside min-width queries so the mobile rules above stay intact. */
+
 :root{--px:max(clamp(20px,4.5vw,72px),calc((100% - 1360px)/2))}
 body{font-size:16px}
 .mono{font-size:11px}
@@ -12,7 +9,6 @@ body::before{background:radial-gradient(60% 50% at 10% 6%,rgba(var(--acc-rgb),.1
 .sec,.site-page{background:rgba(6,7,10,.36)}
 @media(min-width:761px){.sec,.site-page{padding-top:clamp(80px,8vw,120px);padding-bottom:clamp(80px,8vw,120px)}}
 
-/* hero (centred splash: stays compact, just scaled up) */
 .hero{gap:22px}
 @media(min-width:761px){.hero{padding:140px var(--px) 116px}}
 .brand-word b{font-size:clamp(40px,8vw,116px)}
@@ -24,7 +20,6 @@ body::before{background:radial-gradient(60% 50% at 10% 6%,rgba(var(--acc-rgb),.1
 .hero-stats{width:min(640px,100%);gap:clamp(28px,8vw,80px);margin-top:22px;padding-top:28px}
 .hero-stats b{font-size:clamp(30px,3.4vw,44px)}
 
-/* headings: centred, with a readable measure */
 .sec h2.t{font-size:clamp(28px,3.8vw,46px);margin:14px auto 48px}
 .page-head,.site-page .page-head{max-width:760px;margin:0 auto 48px}
 .page-head h1,.site-page .page-head h1{font-size:clamp(32px,4.8vw,58px)}
@@ -38,7 +33,6 @@ body::before{background:radial-gradient(60% 50% at 10% 6%,rgba(var(--acc-rgb),.1
 .isdc-intro-copy p:last-child,.ugvc-intro-copy p:last-child{margin-bottom:0}
 @media(max-width:760px){.isdc-intro,.ugvc-intro{grid-template-columns:1fr}.isdc-intro img,.ugvc-intro img{min-height:0;max-height:none;aspect-ratio:3/2}}
 
-/* WIDE — projects stage */
 #show.project-section{padding:0 var(--px)}
 #show .stick{height:min(calc(100vh - 108px),700px)}
 .panel{width:min(400px,calc(100% - 32px));padding:28px;gap:14px;right:clamp(16px,4vw,56px)}
@@ -46,8 +40,6 @@ body::before{background:radial-gradient(60% 50% at 10% 6%,rgba(var(--acc-rgb),.1
 .panel p{font-size:14.5px}
 .specs div{padding:10px 0;font-size:12px}
 
-/* WIDE — council: built for 10+ people. Centred wrapping rows, fixed columns per breakpoint,
-   so the last row centres instead of stretching or hugging the left edge. */
 .council{--g:20px;--cc:5;display:flex;flex-wrap:wrap;justify-content:center;gap:var(--g);max-width:1160px;margin:0 auto}
 .council .card{flex:0 0 calc((100% - (var(--cc) - 1) * var(--g)) / var(--cc));min-width:0;aspect-ratio:4/5}
 @media(max-width:1080px){.council{--cc:4}}
@@ -58,7 +50,6 @@ body::before{background:radial-gradient(60% 50% at 10% 6%,rgba(var(--acc-rgb),.1
 .card .info .mono{font-size:10px}
 .quote{padding:16px;font-size:13.5px;gap:8px}
 
-/* WIDE — fleet roller (capped so the two panels do not over-stretch) */
 @media(min-width:861px){
  .roller{max-width:1240px;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px}
  .roll-main{padding:20px 22px 16px}
@@ -70,7 +61,6 @@ body::before{background:radial-gradient(60% 50% at 10% 6%,rgba(var(--acc-rgb),.1
  .rs-body h3{font-size:34px}
 }
 
-/* COMPACT — teams wheel + dossier */
 .wheel-wrap{width:min(440px,100%)}
 .w-bust{width:clamp(40px,8vw,52px)}
 .w-title{font-size:14.5px}
@@ -79,17 +69,14 @@ body::before{background:radial-gradient(60% 50% at 10% 6%,rgba(var(--acc-rgb),.1
 @media(min-width:921px){.wheel-stage{max-width:1120px;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(28px,4vw,48px)}}
 @media(min-width:601px){.wheel-dossier{gap:18px;padding:26px}}
 
-/* WIDE — team rosters */
 #team .heads{gap:18px}
 #team .heads .card{flex:none;width:clamp(150px,16vw,200px)}
 #team .mem{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px}
 
-/* COMPACT — about: one readable column, tiles underneath */
 .about-copy{max-width:720px}
 .about-copy p{font-size:16px}
 .page-grid{max-width:1120px;margin-inline:auto}
 
-/* COMPACT — competitions / achievements / blog / contact / research */
 .page-grid,.blog-grid,.contact-layout{gap:20px}
 .info-tile,.research-card,.sponsor-tile,.blog-card,.achievement{padding:24px}
 .achievement{min-height:200px}
@@ -127,18 +114,13 @@ html[data-theme="light"] .contact-form input,html[data-theme="light"] .contact-f
 .rs-card{padding:22px 24px 24px}
 .rs-viz{height:170px}
 
-/* WIDE — sponsors + photo gallery */
 .sponsor-grid{gap:18px}
 .sponsor-tile{min-height:130px}
 .vg{max-width:1200px}
 @media(min-width:761px){.vg-frame{aspect-ratio:2/1}}
 
-/* vehicle page */
 .bot-grid{max-width:1160px;margin-inline:auto}
 
-/* ===== v7: light / dark theme =====
-   Dark stays the default. Light swaps the palette variables, then fixes the few
-   surfaces that hard-code dark colours. Photo/3D/research panels stay dark on purpose. */
 .theme-btn{flex:none;width:34px;height:34px;border-radius:50%;display:inline-grid;place-items:center;padding:0;cursor:pointer;color:var(--t1);background:rgba(255,255,255,.06);border:1px solid var(--b3);box-shadow:var(--rim);transition:background .25s,border-color .25s,transform .4s var(--ease)}
 .theme-btn:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.45)}
 .theme-btn:active{transform:scale(.92)}
@@ -165,13 +147,11 @@ html[data-theme="light"] .theme-btn .ico-sun{opacity:0;transform:rotate(70deg) s
 html[data-theme="light"] .theme-btn .ico-moon{opacity:1;transform:none}
 html[data-theme="light"] .brand span,html[data-theme="light"] .brand-word b span{color:var(--t1)}
 
-/* backdrop + sections */
 html[data-theme="light"] body::before{background:radial-gradient(60% 50% at 10% 6%,rgba(var(--acc-rgb),.14),transparent 62%),radial-gradient(55% 50% at 92% 88%,rgba(var(--acc2-rgb),.14),transparent 62%),radial-gradient(ellipse at 50% 42%,rgba(233,237,243,.2),rgba(233,237,243,.55) 100%)}
 html[data-theme="light"] .sec,html[data-theme="light"] .site-page{background:rgba(255,255,255,.34)}
 html[data-theme="light"] .hero{background:radial-gradient(ellipse at 50% 50%,rgba(233,237,243,.6),transparent 70%)}
 html[data-theme="light"] ::selection{background:rgba(var(--acc-rgb),.28);color:inherit}
 
-/* nav */
 html[data-theme="light"] nav{background:rgba(255,255,255,.62);box-shadow:var(--rim),0 14px 40px -16px rgba(24,36,60,.35)}
 html[data-theme="light"] nav .l a:hover,html[data-theme="light"] .dd:hover .dd-b,html[data-theme="light"] .dd.open .dd-b{background:rgba(15,22,36,.06)}
 html[data-theme="light"] nav .l a.on,html[data-theme="light"] .dd-b.on{background:rgba(15,22,36,.08);box-shadow:inset 0 0 0 1px rgba(15,22,36,.1)}
@@ -182,7 +162,6 @@ html[data-theme="light"] .mobile-menu{background:rgba(255,255,255,.6)}
 html[data-theme="light"] .nav-cta{color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 24px -8px rgba(var(--acc-rgb),.55)}
 html[data-theme="light"] .nav-cta:hover,html[data-theme="light"] .nav-cta.on{background:var(--acc);color:#fff}
 
-/* hero + buttons */
 html[data-theme="light"] .hero-logo svg g{fill:#0e1421}
 html[data-theme="light"] .rb-eye{fill:#aab2c2}
 html[data-theme="light"] .rb-eye.on{fill:var(--acc);filter:drop-shadow(0 0 10px rgba(var(--acc-rgb),.7))}
@@ -202,10 +181,8 @@ html[data-theme="light"] .mini-switch a:hover{background:rgba(15,22,36,.06)}
 html[data-theme="light"] .mini-switch a.active{background:rgba(15,22,36,.1)}
 html[data-theme="light"] .sec>.mono,html[data-theme="light"] .page-head>.mono,html[data-theme="light"] .site-page .page-head .mono,html[data-theme="light"] .page-head .mono{background:rgba(255,255,255,.7)}
 
-/* projects stage stays a dark "viewport" so the 3D models keep their contrast */
 html[data-theme="light"] #show .stick{--t1:#f1f3f8;--t2:#a8b0c2;--t3:#808aa0;--b1:rgba(255,255,255,.08);--b2:rgba(255,255,255,.14);--b3:rgba(255,255,255,.28);--acc:#c6cbd2;--acc2:#edf0f4;--acc-rgb:198,203,210;--acc2-rgb:237,240,244;color:#f1f3f8;background:radial-gradient(circle at 36% 64%,rgba(var(--acc-rgb),.16),transparent 52%),radial-gradient(circle at 88% 12%,rgba(var(--acc2-rgb),.14),transparent 50%),#0a0d13;box-shadow:0 30px 70px -34px rgba(24,36,60,.55)}
 
-/* fleet roller */
 html[data-theme="light"] .drum-row{background:rgba(255,255,255,.7)}
 html[data-theme="light"] .drum-row.on{background:linear-gradient(180deg,rgba(var(--acc-rgb),.22),rgba(var(--acc-rgb),.08));border-color:rgba(var(--acc-rgb),.6)}
 html[data-theme="light"] .bph{background-color:rgba(15,22,36,.03);background-image:linear-gradient(rgba(15,22,36,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(15,22,36,.06) 1px,transparent 1px)}
@@ -213,14 +190,12 @@ html[data-theme="light"] .bph::before,html[data-theme="light"] .roll-side .bph::
 html[data-theme="light"] .cube-face{border-color:rgba(15,22,36,.55);background:linear-gradient(135deg,rgba(var(--acc-rgb),.3),rgba(15,22,36,.03))}
 html[data-theme="light"] .cube-face::after{border-color:rgba(15,22,36,.45)}
 
-/* cards */
 html[data-theme="light"] .card .ph{background:repeating-linear-gradient(45deg,transparent 0 13px,rgba(15,22,36,.04) 13px 14px),linear-gradient(160deg,rgba(15,22,36,.05),rgba(15,22,36,.01))}
 html[data-theme="light"] .card .ph::before{background:rgba(15,22,36,.12)}
 html[data-theme="light"] .card .ph::after{background:rgba(15,22,36,.07)}
 html[data-theme="light"] .card .info{background:linear-gradient(180deg,rgba(203,213,225,.72) 0%,rgba(203,213,225,.9) 55%,rgba(203,213,225,.96) 100%)}
 html[data-theme="light"] .quote{background:rgba(255,255,255,.9)}
 
-/* teams wheel */
 html[data-theme="light"] .wheel-wrap{background:rgba(255,255,255,.5)}
 html[data-theme="light"] .w-slice{background:rgba(255,255,255,.4)}
 html[data-theme="light"] .w-slice::before{background:repeating-linear-gradient(45deg,transparent 0 13px,rgba(15,22,36,.035) 13px 14px)}
@@ -230,20 +205,16 @@ html[data-theme="light"] .w-dept-icon{color:rgba(15,22,36,.62)}
 html[data-theme="light"] .w-svg line{stroke:rgba(15,22,36,.16)}
 html[data-theme="light"] .w-hub{background:rgba(255,255,255,.94);box-shadow:0 0 0 6px rgba(255,255,255,.45),0 0 40px -10px rgba(var(--acc-rgb),.35)}
 
-/* achievements / blog / research / map */
 html[data-theme="light"] .ach-table th{background:rgba(15,22,36,.04)}
 html[data-theme="light"] .ach-row:hover td{background:rgba(15,22,36,.04)}
 html[data-theme="light"] .pill.g{background:rgba(var(--acc-rgb),.12);color:var(--acc2);border-color:rgba(var(--acc-rgb),.45)}
 html[data-theme="light"] .pill.p{background:rgba(15,22,36,.06);border-color:rgba(15,22,36,.25)}
 html[data-theme="light"] .blog-card .blog-thumb{background:linear-gradient(135deg,rgba(var(--acc-rgb),.28),rgba(255,255,255,.5))}
 html[data-theme="light"] .map-frame{background:#dfe4ec}
-html[data-theme="light"] .map-frame iframe{filter:grayscale(.15) contrast(.95)}
-html[data-theme="light"] .map-frame:hover iframe{filter:none}
 html[data-theme="light"] .rs-card{background:var(--glass);box-shadow:var(--rim),var(--lift)}
 html[data-theme="light"] .rs-viz{background:#0b0e14;border-color:rgba(255,255,255,.1)}
 html[data-theme="light"] .rs-hint{color:#808aa0}
 
-/* surfaces that sit over photos / the intro stay dark */
 html[data-theme="light"] .vg-main,html[data-theme="light"] .vg-lb,html[data-theme="light"] #dept-transition,html[data-theme="light"] #intro-ui{--t1:#f1f3f8;--t2:#a8b0c2;--t3:#808aa0;--b2:rgba(255,255,255,.14);--b3:rgba(255,255,255,.28);color:#f1f3f8}
 html[data-theme="light"] #skipIntro{background:rgba(14,20,33,.82);border-color:rgba(255,255,255,.3);color:#fff}
 

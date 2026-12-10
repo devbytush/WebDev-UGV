@@ -11,7 +11,6 @@ import rishikantImg from "../assets/team/rishikant.jpeg";
 import sanchitImg from "../assets/team/sanchit.jpg";
 import naharImg from "../assets/team/nahar.jpeg";
 
-// Electrical Member Images
 import unnatKrishnaImg from "../assets/team/unnat_krishna.jpeg";
 import anmolBhardwajImg from "../assets/team/anmol_bhardwaj.png";
 import pranjalGuptaImg from "../assets/team/pranjal_gupta.png";
@@ -22,7 +21,6 @@ import syedWaliMehdiImg from "../assets/team/syed_wali_mehdi.jpeg";
 import priyanshuGrewalImg from "../assets/team/priyanshu_grewal.jpeg";
 import saubhagyaJaiswalImg from "../assets/team/saubhagya_jaiswal.jpeg";
 
-// Mechanical Member Images
 import mohdShahnawazImg from "../assets/team/mohd_shahnawaz.jpeg";
 import manishKumarImg from "../assets/team/manish_kumar.jpeg";
 import ashishBhattImg from "../assets/team/ashish_bhatt.jpeg";
@@ -32,13 +30,11 @@ import aayushKumarMechImg from "../assets/team/aayush_kumar_mech.jpeg";
 import shreshtaSrivastavaImg from "../assets/team/shreshta_srivastava.jpeg";
 import aarnavKansalImg from "../assets/team/aarnav_kansal.jpeg";
 
-// Research and Outreach Member Images
 import tanishqKhannaImg from "../assets/team/tanishq_khanna.jpeg";
 import priyanshuSinghImg from "../assets/team/priyanshu_singh.jpeg";
 import ayushmanBandyopadhyayImg from "../assets/team/ayushman_bandyopadhyay.jpeg";
 import piyushImg from "../assets/team/piyush.png";
 
-// Software Member Images
 import bhanupriyaImg from "../assets/team/bhanupriya.jpeg";
 import himanshuKumarSinghImg from "../assets/team/himanshu_kumar_singh.jpeg";
 import preetBislaImg from "../assets/team/preet_bisla.jpeg";
@@ -270,7 +266,7 @@ export const DEPARTMENTS = {
       github: "https://github.com/harshitmp4/",
       instagram: "https://www.instagram.com/harshitpostinggg/",
     },
-    
+
   ]),
   Electrical: sortMembers([
     {

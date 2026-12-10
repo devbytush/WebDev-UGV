@@ -7,7 +7,7 @@ const MAP_Q = "Delhi+Technological+University,+Shahbad+Daulatpur,+Delhi+110042";
 export default function Contact() {
   return (
     <section id="contact" className="site-page">
-      <PageHead eyebrow="12 — Get in touch" title={<>Have a challenge?<br />Let’s build.</>}
+      <PageHead eyebrow="12 - Get in touch" title={<>Have a challenge?<br />Let’s build.</>}
         intro="For collaborations, sponsorships, research discussions or joining the team, reach out to UGV-DTU." />
       <div className="contact-layout">
         <div className="contact-panel">
@@ -19,7 +19,7 @@ export default function Contact() {
         <div className="contact-panel">
           <h3>Find us at DTU</h3>
           <div className="contact-line"><span className="mono">Workshop / Team space</span><strong>WT-3 and 4, Wind Tunnel</strong></div>
-          <div className="contact-line"><strong>Delhi Technological University</strong><span>Shahbad Daulatpur Village, Rohini, Delhi — 110042</span></div>
+          <div className="contact-line"><strong>Delhi Technological University</strong><span>Shahbad Daulatpur Village, Rohini, Delhi - 110042</span></div>
         </div>
         <div className="contact-panel map-panel">
           <div className="map-head">

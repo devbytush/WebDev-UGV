@@ -109,7 +109,7 @@ ROS 2 uses a publish–subscribe model that allows autonomy stack components to 
 - Fault isolation is easier
 - Scalability across multiple computing units is supported
 
-Lifecycle nodes allow controlled startup, shutdown, and error handling—critical for autonomous systems operating without constant human supervision.
+Lifecycle nodes allow controlled startup, shutdown, and error handling-critical for autonomous systems operating without constant human supervision.
 
 ---
 

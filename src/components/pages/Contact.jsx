@@ -4,7 +4,7 @@ export default function Contact() {
   return (
     <section id="contact" className="site-page">
       <div className="page-head">
-        <div className="mono">09 — Get in touch</div>
+        <div className="mono">09 - Get in touch</div>
         <h1>Let’s collaborate</h1>
         <p>For collaborations, sponsorships, research discussions or joining the team, reach out to UGV-DTU.</p>
       </div>
@@ -18,7 +18,7 @@ export default function Contact() {
         <div className="contact-panel">
           <h3>Find us at DTU</h3>
           <div className="contact-line"><span className="mono">Workshop / Team space</span><strong>WT-3 and 4, Wind Tunnel</strong></div>
-          <div className="contact-line"><strong>Delhi Technological University</strong><span>Shahbad Daulatpur Village, Rohini, Delhi — 110042</span></div>
+          <div className="contact-line"><strong>Delhi Technological University</strong><span>Shahbad Daulatpur Village, Rohini, Delhi - 110042</span></div>
         </div>
         <div className="contact-panel map-panel">
           <div className="map-head">

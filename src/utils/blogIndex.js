@@ -39,7 +39,7 @@ const blogIndex = [
     date: "Dec 2025",
     file: "/blogs/school-outreach-program.md",
   },
-  
+
 ];
 
 export default blogIndex;

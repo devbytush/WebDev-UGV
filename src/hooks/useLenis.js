@@ -38,7 +38,6 @@ function getMagneticTarget(lenis, y, dir) {
   if (y <= aboutTop) return snapBetween(y, homeTop, aboutTop, dir, 0.15, 0.15);
   if (y < showTop) return snapBetween(y, aboutTop, showTop, dir, 0.22, 0.15);
 
-  // Keep Projects (#show) 3-model scroll runway free between start and end
   if (y <= showEnd) {
     if (y - showTop <= 32) return showTop;
     if (showEnd - y <= 40) return showEnd;
@@ -130,7 +129,7 @@ export default function useLenis() {
       magneticTimer = setTimeout(() => {
         if (reducedMotion.matches || glideState.on) return;
         const currentY = lenis.targetScroll ?? lenis.scroll;
-        // Wait for fast wheel/trackpad coasting to calm down before gliding to a section
+
         if (Math.abs(currentY - lenis.scroll) > 12) {
           scheduleSnap(100);
           return;
