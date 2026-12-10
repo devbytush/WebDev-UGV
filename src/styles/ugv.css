@@ -20,6 +20,7 @@
 
 /* telemetry readout */
 .ugv-hud{position:absolute;top:22px;left:4px;display:grid;gap:2px;min-width:132px;pointer-events:none;font-size:9.5px;letter-spacing:.1em;transition:opacity .6s}
+.hero-ugv .ugv-hud{display:none}
 .ugv-hud>div{display:flex;justify-content:space-between;gap:14px}
 .ugv-hud span{color:var(--t3)}
 .ugv-hud b{font-weight:500;color:var(--t1);font-variant-numeric:tabular-nums}
