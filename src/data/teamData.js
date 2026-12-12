@@ -20,12 +20,11 @@ import lakshayaVermaImg from "../assets/team/lakshaya_verma.jpeg";
 import syedWaliMehdiImg from "../assets/team/syed_wali_mehdi.jpeg";
 import priyanshuGrewalImg from "../assets/team/priyanshu_grewal.jpeg";
 import saubhagyaJaiswalImg from "../assets/team/saubhagya_jaiswal.jpeg";
+import keshavImg from "../assets/team/keshav.jpeg";
+import mayankAggarwalImg from "../assets/team/mayank_aggarwal.jpeg";
 
 import mohdShahnawazImg from "../assets/team/mohd_shahnawaz.jpeg";
-import manishKumarImg from "../assets/team/manish_kumar.jpeg";
 import ashishBhattImg from "../assets/team/ashish_bhatt.jpeg";
-import sameerTandonImg from "../assets/team/sameer_tandon.jpeg";
-import sbNarayananImg from "../assets/team/sb_narayanan.jpeg";
 import aayushKumarMechImg from "../assets/team/aayush_kumar_mech.jpeg";
 import shreshtaSrivastavaImg from "../assets/team/shreshta_srivastava.jpeg";
 import aarnavKansalImg from "../assets/team/aarnav_kansal.jpeg";
@@ -38,7 +37,6 @@ import piyushImg from "../assets/team/piyush.png";
 import bhanupriyaImg from "../assets/team/bhanupriya.jpeg";
 import himanshuKumarSinghImg from "../assets/team/himanshu_kumar_singh.jpeg";
 import preetBislaImg from "../assets/team/preet_bisla.jpeg";
-import akashSheejithImg from "../assets/team/akash_sheejith.jpeg";
 import peeyushRajBansalImg from "../assets/team/peeyush_raj_bansal.jpeg";
 import himanshuBaghelImg from "../assets/team/himanshu_baghel.jpeg";
 import anujKumarYadavImg from "../assets/team/anuj_kumar_yadav.jpeg";
@@ -189,14 +187,6 @@ export const DEPARTMENTS = {
       linkedin: "https://www.linkedin.com/in/preet-bisla-24b875441"
     },
     {
-      name: "Akash Sheejith",
-      role: "Member",
-      image: akashSheejithImg,
-      github: "https://github.com/chickenbroth274-dev",
-      instagram: "https://www.instagram.com/guitarwala_akash",
-      linkedin: "#",
-    },
-    {
       name: "Peeyush Raj Bansal",
       role: "Member",
       image: peeyushRajBansalImg,
@@ -299,6 +289,20 @@ export const DEPARTMENTS = {
       linkedin: "#",
     },
     {
+      name: "Mayank Aggarwal",
+      role: "Member",
+      image: mayankAggarwalImg,
+      github: "https://github.com/groxmayank",
+      instagram: "https://www.instagram.com/mayankagg2?hvrq=MXI5eDc0eXpsc3pmMA==",
+      linkedin: "https://www.linkedin.com/in/mayank-aggarwal-3a733742a/",
+    },
+    {
+      name: "Keshav",
+      role: "Member",
+      image: keshavImg,
+      linkedin: "https://www.linkedin.com/in/keshav-k-368519411?",
+    },
+    {
       name: "Tanishq Khandelwal",
       role: "Member",
       image: tanishqKhandelwalImg,
@@ -366,33 +370,12 @@ export const DEPARTMENTS = {
       linkedin: "https://www.linkedin.com/in/mohd-shahnawaz-4b0a4442b",
     },
     {
-      name: "Manish Kumar",
-      role: "Member",
-      image: manishKumarImg,
-      instagram: "https://www.instagram.com/nxt_manis",
-      linkedin: "#",
-    },
-    {
       name: "Ashish P. Bhatt",
       role: "Member",
       image: ashishBhattImg,
       github: "https://github.com/nottodayas2024-arch",
       instagram: "https://www.instagram.com/iamjustashishboi",
       linkedin: "https://www.linkedin.com/in/ashish-pbhatt-427345427",
-    },
-    {
-      name: "Sameer Tandon",
-      role: "Member",
-      image: sameerTandonImg,
-      instagram: "#",
-      linkedin: "#",
-    },
-    {
-      name: "S B Narayanan",
-      role: "Member",
-      image: sbNarayananImg,
-      instagram: "https://www.instagram.com/_sbn_thatsme",
-      linkedin: "https://www.linkedin.com/in/narayanan-s-b-179456434/",
     },
     {
       name: "Aayush Kumar",

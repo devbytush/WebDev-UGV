@@ -1,11 +1,22 @@
 import { useState } from "react";
 
+const CONTACT_EMAIL = "ugvdtu@dtu.ac.in";
+
 export default function ContactForm() {
-  const [submitted, setSubmitted] = useState(false);
+  const [status, setStatus] = useState("");
 
   function handleSubmit(event) {
     event.preventDefault();
-    setSubmitted(true);
+    const formData = new FormData(event.currentTarget);
+    const name = formData.get("name");
+    const email = formData.get("email");
+    const subject = formData.get("subject");
+    const message = formData.get("message");
+    const body = `Name: ${name}\nEmail: ${email}\n\n${message}`;
+    const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+    setStatus("Opening your email app. Review the message and send it to complete delivery.");
+    window.location.href = mailto;
   }
 
   return (
@@ -34,9 +45,7 @@ export default function ContactForm() {
         <div className="contact-form-actions contact-form-wide">
           <button className="btn p" type="submit">Send message <span aria-hidden="true">↗</span></button>
           <p className="contact-form-note" role="status" aria-live="polite">
-            {submitted
-              ? "Thanks - message delivery will be enabled soon."
-              : "Message sending is not connected yet."}
+            {status || "Your email app will open with the message ready to send."}
           </p>
         </div>
       </form>
